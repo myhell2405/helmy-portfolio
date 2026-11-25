@@ -2,7 +2,12 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 
 type ProjectField =
   | "business-analyst"
@@ -198,38 +203,89 @@ const projects: ProjectItem[] = [
   },
 ];
 
+function ProjectStackCard({
+  project,
+  index,
+  count,
+  progress,
+  onPreview,
+}: {
+  project: ProjectItem;
+  index: number;
+  count: number;
+  progress: MotionValue<number>;
+  onPreview: () => void;
+}) {
+  const y = useTransform(progress, (value) => {
+    const spread = value <= 0.82 ? value / 0.82 : (1 - value) / 0.18;
+    const activeIndex = spread * (count - 1);
+    return `${(index - activeIndex) * spread * 58}vh`;
+  });
+
+  return (
+    <motion.article
+      style={{ y, zIndex: count - index }}
+      className="pointer-events-auto absolute left-1/2 top-1/2 h-[54vh] min-h-[280px] max-h-[540px] w-[min(90%,896px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-3xl border border-[#2A2A2A] bg-[#111111] shadow-2xl"
+    >
+      {project.previewImage && (
+        <Image
+          src={project.previewImage}
+          alt={`${project.title} project preview`}
+          fill
+          sizes="(max-width: 768px) 90vw, 896px"
+          className="object-cover"
+        />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/15 to-black/20" />
+      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
+        <div className="mb-3 flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-white/65">
+          <span>{project.number}</span>
+          <span aria-hidden="true" className="h-px w-8 bg-[#A78BFA]" />
+          <span>{project.type}</span>
+        </div>
+        <h3 className="max-w-3xl font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold leading-tight text-white sm:text-4xl">
+          {project.title}
+        </h3>
+        <p className="mt-2 text-sm text-[#C4B5FD]">{project.client}</p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={onPreview}
+            className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#111111] transition-colors hover:bg-[#C4B5FD]"
+          >
+            Preview project
+          </button>
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full border border-white/30 bg-black/30 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-white"
+          >
+            View on GitHub ↗
+          </a>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState<"all" | ProjectField>("all");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const projectStackRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: projectStackRef,
-    offset: ["start end", "end start"],
+    offset: ["start start", "end end"],
   });
-  const stackPositions = [
-    useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [0, 0, 0, 0, 0]),
-    useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [8, 8, 130, 8, 8]),
-    useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [16, 16, 260, 16, 16]),
-  ];
-  const stackRotations = [
-    useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [-3, -3, -2, -3, -3]),
-    useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [2, 2, 0, 2, 2]),
-    useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [4, 4, 2, 4, 4]),
-  ];
 
   const filteredProjects =
     activeFilter === "all"
       ? projects
       : projects.filter((p) => p.fields.includes(activeFilter as ProjectField));
-  const featuredProjects = filteredProjects
-    .filter((project) => project.previewImage)
-    .slice(0, 3);
-
   return (
     <section
       id="projects"
-      className="relative overflow-hidden px-6 py-10 md:py-24"
+      className="relative overflow-clip px-6 py-10 md:py-24"
     >
       <div className="mx-auto max-w-7xl">
         {/* Header */}
@@ -293,48 +349,36 @@ export default function Projects() {
           })}
         </div>
 
-        <div className="mb-12">
-          <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-[#737373]">
-            Featured projects
-          </p>
-          <div
-            ref={projectStackRef}
-            className="relative mx-auto h-[480px] max-w-xl md:h-[600px]"
-          >
-            {featuredProjects.map((project, index) => (
-              <motion.div
-                key={project.number}
-                style={{
-                  y: reduceMotion ? index * 130 : stackPositions[index],
-                  rotate: reduceMotion ? 0 : stackRotations[index],
-                  zIndex: featuredProjects.length - index,
-                }}
-                className="absolute inset-x-0 top-8 aspect-video overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#111111] shadow-2xl"
-              >
-                {project.previewImage && (
-                  <Image
-                    src={project.previewImage}
-                    alt={`${project.title} project preview`}
-                    fill
-                    sizes="(max-width: 768px) 90vw, 576px"
-                    className="object-cover"
-                  />
-                )}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-5 pb-5 pt-12">
-                  <p className="text-xs uppercase tracking-[0.15em] text-white/70">
-                    {project.type}
-                  </p>
-                  <h3 className="mt-1 text-lg font-semibold text-white md:text-xl">
-                    {project.title}
-                  </h3>
-                </div>
-              </motion.div>
-            ))}
+        <div
+          ref={projectStackRef}
+          style={{
+            height: `${Math.max(150, filteredProjects.length * 68)}vh`,
+          }}
+          className="relative motion-reduce:hidden"
+        >
+          <div className="sticky top-[12vh] flex h-[76vh] items-center justify-center">
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+              {filteredProjects.map((project, index) => (
+                <ProjectStackCard
+                  key={project.number}
+                  project={project}
+                  index={index}
+                  count={filteredProjects.length}
+                  progress={scrollYProgress}
+                  onPreview={() => setSelectedProject(project)}
+                />
+              ))}
+            </div>
+            <p className="pointer-events-none absolute bottom-0 text-xs uppercase tracking-[0.18em] text-[#737373]">
+              Scroll to explore all projects
+            </p>
           </div>
         </div>
 
         {/* Projects List */}
-        <div className="border-t border-[#1F1F1F]">
+        <div
+          className="hidden border-t border-[#1F1F1F] motion-reduce:block"
+        >
           {filteredProjects.map((project) => (
             <article
               key={project.number}

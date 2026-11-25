@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 const socials = [
   {
@@ -72,6 +72,8 @@ const reveal = {
 };
 
 export default function Contact() {
+  const reduceMotion = useReducedMotion() ?? false;
+
   return (
     <section
       id="contact"
@@ -127,13 +129,46 @@ export default function Contact() {
 
           {/* Heading */}
           <motion.h2
-            variants={reveal}
+            aria-label="Let's connect."
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.6 }}
+            variants={{
+              hidden: {},
+              visible: {
+                transition: {
+                  staggerChildren: reduceMotion ? 0 : 0.075,
+                },
+              },
+            }}
             className="font-[family-name:var(--font-space-grotesk)] text-[clamp(3.5rem,9vw,8rem)] font-bold leading-[0.85] tracking-[-0.06em] text-[#F5F5F5]"
           >
-            Let&apos;s
+            {"Let's".split("").map((character, index) => (
+              <motion.span
+                key={`lets-${index}`}
+                aria-hidden="true"
+                variants={{
+                  hidden: { opacity: 0 },
+                  visible: { opacity: 1 },
+                }}
+              >
+                {character}
+              </motion.span>
+            ))}
             <br />
             <span className="bg-gradient-to-r from-[#737373] via-[#A78BFA] to-[#7C3AED] bg-clip-text text-transparent">
-              connect.
+              {"connect.".split("").map((character, index) => (
+                <motion.span
+                  key={`connect-${index}`}
+                  aria-hidden="true"
+                  variants={{
+                    hidden: { opacity: 0 },
+                    visible: { opacity: 1 },
+                  }}
+                >
+                  {character}
+                </motion.span>
+              ))}
             </span>
           </motion.h2>
 
