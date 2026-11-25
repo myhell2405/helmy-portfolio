@@ -65,29 +65,45 @@ export default function Certificates() {
 
         </div>
 
-        <div className="flex flex-wrap justify-center gap-3">
-          {certificates.map((certificate) => (
-            <button
-              key={certificate.src}
-              type="button"
-              onClick={() => setSelectedCertificate(certificate)}
-              aria-label={`View ${certificate.label}`}
-              className={`group relative ${certificate.isPortrait ? "aspect-[1/1.414] max-w-[397px]" : "aspect-[1.414/1] max-w-[560px]"} w-full overflow-hidden rounded-3xl border border-[#2A2A2A] bg-[#111111] md:w-[calc(50%-0.625rem)] xl:w-[calc(33.333%-0.833rem)]`}
-            >
-              <Image
-                src={certificate.src}
-                alt={certificate.label}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-              {certificate.isSample && (
-                <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/75 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-white">
-                  Sample
-                </span>
-              )}
-            </button>
-          ))}
+        <div
+          aria-label="Certificates"
+          className="certificate-marquee"
+          role="region"
+          tabIndex={0}
+        >
+          <div className="certificate-marquee-track flex w-max py-4">
+            {[false, true].map((isDuplicate) => (
+              <div
+                key={String(isDuplicate)}
+                aria-hidden={isDuplicate}
+                className="flex shrink-0 gap-4 pr-4"
+              >
+                {certificates.map((certificate) => (
+                  <button
+                    key={certificate.src}
+                    type="button"
+                    onClick={() => setSelectedCertificate(certificate)}
+                    aria-label={`View ${certificate.label}`}
+                    tabIndex={isDuplicate ? -1 : undefined}
+                    className={`group relative ${certificate.isPortrait ? "aspect-[1/1.414]" : "aspect-[1.414/1]"} w-[clamp(280px,70vw,560px)] shrink-0 overflow-hidden rounded-3xl border border-[#2A2A2A] bg-[#111111]`}
+                  >
+                    <Image
+                      src={certificate.src}
+                      alt={certificate.label}
+                      fill
+                      sizes="(max-width: 768px) 70vw, 560px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    {certificate.isSample && (
+                      <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/75 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-white">
+                        Sample
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

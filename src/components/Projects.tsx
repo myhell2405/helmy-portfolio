@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 
 type ProjectField =
   | "business-analyst"
@@ -200,11 +201,30 @@ const projects: ProjectItem[] = [
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState<"all" | ProjectField>("all");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const projectStackRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: projectStackRef,
+    offset: ["start end", "end start"],
+  });
+  const stackPositions = [
+    useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [0, 0, 0, 0, 0]),
+    useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [8, 8, 130, 8, 8]),
+    useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [16, 16, 260, 16, 16]),
+  ];
+  const stackRotations = [
+    useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [-3, -3, -2, -3, -3]),
+    useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [2, 2, 0, 2, 2]),
+    useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [4, 4, 2, 4, 4]),
+  ];
 
   const filteredProjects =
     activeFilter === "all"
       ? projects
       : projects.filter((p) => p.fields.includes(activeFilter as ProjectField));
+  const featuredProjects = filteredProjects
+    .filter((project) => project.previewImage)
+    .slice(0, 3);
 
   return (
     <section
@@ -271,6 +291,46 @@ export default function Projects() {
               </button>
             );
           })}
+        </div>
+
+        <div className="mb-12">
+          <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-[#737373]">
+            Featured projects
+          </p>
+          <div
+            ref={projectStackRef}
+            className="relative mx-auto h-[480px] max-w-xl md:h-[600px]"
+          >
+            {featuredProjects.map((project, index) => (
+              <motion.div
+                key={project.number}
+                style={{
+                  y: reduceMotion ? index * 130 : stackPositions[index],
+                  rotate: reduceMotion ? 0 : stackRotations[index],
+                  zIndex: featuredProjects.length - index,
+                }}
+                className="absolute inset-x-0 top-8 aspect-video overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#111111] shadow-2xl"
+              >
+                {project.previewImage && (
+                  <Image
+                    src={project.previewImage}
+                    alt={`${project.title} project preview`}
+                    fill
+                    sizes="(max-width: 768px) 90vw, 576px"
+                    className="object-cover"
+                  />
+                )}
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-5 pb-5 pt-12">
+                  <p className="text-xs uppercase tracking-[0.15em] text-white/70">
+                    {project.type}
+                  </p>
+                  <h3 className="mt-1 text-lg font-semibold text-white md:text-xl">
+                    {project.title}
+                  </h3>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
         {/* Projects List */}
