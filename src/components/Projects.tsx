@@ -221,7 +221,9 @@ function ProjectStackCard({
     const collapse = Math.min((1 - value) / 0.02, 1);
     const activeProgress = Math.min(Math.max(0, (value - 0.12) / 0.86), 1);
     const activeIndex = activeProgress * (count - 1);
-    return `${(index - activeIndex) * reveal * collapse * 58}vh`;
+    const spread = reveal * collapse;
+    const y = (index - activeIndex) * spread * 58 + index * (1 - spread) * 0.7;
+    return `${y}vh`;
   });
 
   return (
