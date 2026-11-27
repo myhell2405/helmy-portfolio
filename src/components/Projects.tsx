@@ -218,9 +218,10 @@ function ProjectStackCard({
 }) {
   const y = useTransform(progress, (value) => {
     const reveal = Math.min(value / 0.12, 1);
-    const activeProgress = Math.max(0, (value - 0.12) / 0.88);
+    const collapse = Math.min((1 - value) / 0.02, 1);
+    const activeProgress = Math.min(Math.max(0, (value - 0.12) / 0.86), 1);
     const activeIndex = activeProgress * (count - 1);
-    return `${(index - activeIndex) * reveal * 58}vh`;
+    return `${(index - activeIndex) * reveal * collapse * 58}vh`;
   });
 
   return (
