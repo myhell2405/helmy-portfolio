@@ -217,9 +217,10 @@ function ProjectStackCard({
   onPreview: () => void;
 }) {
   const y = useTransform(progress, (value) => {
-    const spread = value <= 0.82 ? value / 0.82 : (1 - value) / 0.18;
-    const activeIndex = spread * (count - 1);
-    return `${(index - activeIndex) * spread * 58}vh`;
+    const reveal = Math.min(value / 0.12, 1);
+    const activeProgress = Math.max(0, (value - 0.12) / 0.88);
+    const activeIndex = activeProgress * (count - 1);
+    return `${(index - activeIndex) * reveal * 58}vh`;
   });
 
   return (
