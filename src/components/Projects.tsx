@@ -57,8 +57,8 @@ const projects: ProjectItem[] = [
     ],
     featured: true,
     githubUrl: "https://github.com/myhell2405/Razen",
-    previewImage: "/images/projects/razen-preview.png",
-    screens: ["/images/projects/razen-preview.png"],
+    previewImage: "/images/projects/razen/razen-preview.png",
+    screens: ["/images/projects/razen/razen-preview.png"],
   },
   {
     number: "02",
@@ -71,10 +71,10 @@ const projects: ProjectItem[] = [
     technologies: ["Laravel", "PHP", "Blade", "SQLite", "Tailwind CSS"],
     featured: true,
     githubUrl: "https://github.com/myhell2405/siakad",
-    previewImage: "/images/projects/siakad/siakad1.png",
+    previewImage: "/images/projects/siakad/siakad-1.png",
     screens: [
-      "/images/projects/siakad/siakad1.png",
-      "/images/projects/siakad/siakad2.png",
+      "/images/projects/siakad/siakad-1.png",
+      "/images/projects/siakad/siakad-2.png",
     ],
   },
   {
@@ -95,10 +95,10 @@ const projects: ProjectItem[] = [
     ],
     featured: true,
     githubUrl: "https://github.com/myhell2405/japfa",
-    previewImage: "/images/projects/japfa1.png",
+    previewImage: "/images/projects/japfa/japfa-1.png",
     screens: [
-      "/images/projects/japfa1.png",
-      "/images/projects/japfa2.png",
+      "/images/projects/japfa/japfa-1.png",
+      "/images/projects/japfa/japfa-2.png",
     ],
   },
   {
@@ -118,10 +118,10 @@ const projects: ProjectItem[] = [
     ],
     featured: false,
     githubUrl: "https://github.com/myhell2405/HelsTJ",
-    previewImage: "/images/projects/helstj.png",
+    previewImage: "/images/projects/helstj/helstj-1.png",
     screens: [
-      "/images/projects/helstj.png",
-      "/images/projects/helstj1.png",
+      "/images/projects/helstj/helstj-1.png",
+      "/images/projects/helstj/helstj-2.png",
     ],
   },
   {
@@ -135,8 +135,11 @@ const projects: ProjectItem[] = [
     technologies: ["Electron", "HTML", "CSS", "JavaScript", "JSON"],
     featured: true,
     githubUrl: "https://github.com/myhell2405/Kwitansi-ARKAS-BOS",
-    previewImage: "/images/projects/kwitansi.png",
-    screens: ["/images/projects/kwitansi.png"],
+    previewImage:
+      "/images/projects/kwitansi-arkas-bos/kwitansi-arkas-bos-preview.png",
+    screens: [
+      "/images/projects/kwitansi-arkas-bos/kwitansi-arkas-bos-preview.png",
+    ],
   },
   {
     number: "06",
@@ -149,8 +152,8 @@ const projects: ProjectItem[] = [
     technologies: ["Python", "SQL", "Jupyter Notebook", "Pandas", "MySQL"],
     featured: false,
     githubUrl: "https://github.com/myhell2405/finova",
-    previewImage: "/images/projects/finova-preview.png",
-    screens: ["/images/projects/finova-preview.png"],
+    previewImage: "/images/projects/finova/finova-preview.png",
+    screens: ["/images/projects/finova/finova-preview.png"],
   },
   {
     number: "07",
@@ -163,8 +166,8 @@ const projects: ProjectItem[] = [
     technologies: ["Python", "Jupyter Notebook", "Pandas", "Matplotlib"],
     featured: false,
     githubUrl: "https://github.com/myhell2405/gaya_belajar",
-    previewImage: "/images/projects/gaya-belajar-preview.png",
-    screens: ["/images/projects/gaya-belajar-preview.png"],
+    previewImage: "/images/projects/gaya-belajar/gaya-belajar-preview.png",
+    screens: ["/images/projects/gaya-belajar/gaya-belajar-preview.png"],
   },
   {
     number: "08",
@@ -183,8 +186,11 @@ const projects: ProjectItem[] = [
     ],
     featured: false,
     githubUrl: "https://github.com/myhell2405/Penjualan_analisis",
-    previewImage: "/images/projects/penjualan-preview.png",
-    screens: ["/images/projects/penjualan-preview.png"],
+    previewImage:
+      "/images/projects/penjualan-analisis/penjualan-analisis-preview.png",
+    screens: [
+      "/images/projects/penjualan-analisis/penjualan-analisis-preview.png",
+    ],
   },
   {
     number: "09",
@@ -198,8 +204,11 @@ const projects: ProjectItem[] = [
     featured: false,
     githubUrl: "https://github.com/myhell2405/helmy-portfolio",
     liveUrl: "https://helmy-portfolio-kappa.vercel.app",
-    previewImage: "/images/projects/portfolio-preview.png",
-    screens: ["/images/projects/portfolio-preview.png"],
+    previewImage:
+      "/images/projects/helmy-portfolio/helmy-portfolio-preview.png",
+    screens: [
+      "/images/projects/helmy-portfolio/helmy-portfolio-preview.png",
+    ],
   },
 ];
 
@@ -577,9 +586,13 @@ export default function Projects() {
               </div>
             </div>
 
+            <p className="mt-6 max-w-3xl text-sm leading-7 text-[#A1A1A1] md:text-base">
+              {selectedProject.description}
+            </p>
+
             {/* Screenshots */}
             {selectedProject.screens.length > 0 ? (
-              <div className="mt-8 grid gap-5 md:grid-cols-2">
+              <div className="mt-6 grid gap-5 md:grid-cols-2">
                 {selectedProject.screens.map((src, index) => (
                   <div
                     key={src}

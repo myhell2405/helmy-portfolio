@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import TypingText from "./TypingText";
 
 const socials = [
   {
@@ -52,6 +53,36 @@ const socials = [
       </svg>
     ),
   },
+  {
+    name: "Facebook",
+    handle: "Facebook Profile",
+    href: "https://www.facebook.com/share/19scoeS3ey/",
+    accent: "#60A5FA",
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className="h-5 w-5"
+      >
+        <path d="M14.5 8.5V6.8c0-.8.5-1 1-1h2.5V2h-3.5C10.8 2 9.5 4.2 9.5 6.5v2H7v4h2.5v9.5h5V12.5h3l.5-4h-3.5Z" />
+      </svg>
+    ),
+  },
+  {
+    name: "X",
+    handle: "@mmyyeelll",
+    href: "https://x.com/mmyyeelll",
+    accent: "#E5E5E5",
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className="h-5 w-5"
+      >
+        <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.4L2.8 2h6.4l4.5 5.9L18.9 2Zm-1.1 17.8h1.7L8.1 4.1H6.3l11.5 15.7Z" />
+      </svg>
+    ),
+  },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -72,8 +103,6 @@ const reveal = {
 };
 
 export default function Contact() {
-  const reduceMotion = useReducedMotion() ?? false;
-
   return (
     <section
       id="contact"
@@ -133,43 +162,24 @@ export default function Contact() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.6 }}
-            variants={{
-              hidden: {},
-              visible: {
-                transition: {
-                  staggerChildren: reduceMotion ? 0 : 0.075,
-                },
-              },
-            }}
-            className="font-[family-name:var(--font-space-grotesk)] text-[clamp(3.5rem,9vw,8rem)] font-bold leading-[0.85] tracking-[-0.06em] text-[#F5F5F5]"
+            variants={reveal}
+            className="min-h-[1.7em] font-[family-name:var(--font-space-grotesk)] text-[clamp(3.5rem,9vw,8rem)] font-bold leading-[0.85] tracking-[-0.06em] text-[#F5F5F5]"
           >
-            {"Let's".split("").map((character, index) => (
-              <motion.span
-                key={`lets-${index}`}
-                aria-hidden="true"
-                variants={{
-                  hidden: { opacity: 0 },
-                  visible: { opacity: 1 },
-                }}
-              >
-                {character}
-              </motion.span>
-            ))}
-            <br />
-            <span className="bg-gradient-to-r from-[#737373] via-[#A78BFA] to-[#7C3AED] bg-clip-text text-transparent">
-              {"connect.".split("").map((character, index) => (
-                <motion.span
-                  key={`connect-${index}`}
-                  aria-hidden="true"
-                  variants={{
-                    hidden: { opacity: 0 },
-                    visible: { opacity: 1 },
-                  }}
-                >
-                  {character}
-                </motion.span>
-              ))}
-            </span>
+            <TypingText
+              renderText={(text) => (
+                <>
+                  {text.slice(0, 5)}
+                  {text.length > 6 && (
+                    <>
+                      <br />
+                      <span className="bg-gradient-to-r from-[#737373] via-[#A78BFA] to-[#7C3AED] bg-clip-text text-transparent">
+                        {text.slice(6)}
+                      </span>
+                    </>
+                  )}
+                </>
+              )}
+            />
           </motion.h2>
 
           <motion.p
