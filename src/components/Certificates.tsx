@@ -6,15 +6,15 @@ import { useEffect, useState } from "react";
 const certificates = [
   {
     src: "/images/certificates/Certificate1.jpg",
-    label: "Certificate 1",
+    label: "KDMI Certificate",
     isSample: false,
     isPortrait: false,
   },
   {
     src: "/images/certificates/Certificate2.jpg",
-    label: "Certificate 2",
+    label: "P2MW Certificate",
     isSample: false,
-    isPortrait: false,
+    isPortrait: true,
   },
   {
     src: "/images/certificates/Certificate3.png",
@@ -74,13 +74,17 @@ export default function Certificates() {
               onClick={() => setSelectedCertificate(certificate)}
               className="text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A78BFA]"
             >
-              <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#111111] p-4">
+              <span
+                className={`relative block overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#111111] ${
+                  certificate.isPortrait ? "aspect-[7/10]" : "aspect-[7/5]"
+                }`}
+              >
                 <Image
                   src={certificate.src}
                   alt={certificate.label}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-contain p-4"
+                  className="object-cover"
                 />
               </span>
               <span className="mt-3 block text-sm text-[#A1A1A1]">
