@@ -74,11 +74,7 @@ export default function Certificates() {
               onClick={() => setSelectedCertificate(certificate)}
               className="text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A78BFA]"
             >
-              <span
-                className={`relative block overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#111111] ${
-                  certificate.isPortrait ? "aspect-[7/10]" : "aspect-[7/5]"
-                }`}
-              >
+              <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#111111]">
                 <Image
                   src={certificate.src}
                   alt={certificate.label}
