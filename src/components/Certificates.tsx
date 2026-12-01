@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import CylinderGallery from "./CylinderGallery";
 
 const certificates = [
   {
@@ -66,15 +65,32 @@ export default function Certificates() {
 
         </div>
 
-        <CylinderGallery
-          images={certificates.map((certificate) => certificate.src)}
-          imageAlts={certificates.map((certificate) => certificate.label)}
-          onImageClick={(_, index) =>
-            setSelectedCertificate(certificates[index] ?? null)
-          }
-        />
-        <p className="mt-2 text-center text-xs uppercase tracking-[0.16em] text-[#737373]">
-          Hover or press and hold to pause
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {certificates.map((certificate) => (
+            <button
+              key={certificate.src}
+              type="button"
+              aria-label={`View ${certificate.label}`}
+              onClick={() => setSelectedCertificate(certificate)}
+              className="text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A78BFA]"
+            >
+              <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#111111] p-4">
+                <Image
+                  src={certificate.src}
+                  alt={certificate.label}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-contain p-4"
+                />
+              </span>
+              <span className="mt-3 block text-sm text-[#A1A1A1]">
+                {certificate.label}
+              </span>
+            </button>
+          ))}
+        </div>
+        <p className="mt-5 text-center text-xs uppercase tracking-[0.16em] text-[#737373]">
+          Select a certificate to view it full size
         </p>
       </div>
 

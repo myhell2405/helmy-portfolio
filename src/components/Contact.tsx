@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "motion/react";
-import TypingText from "./TypingText";
 
 const socials = [
   {
@@ -165,21 +164,11 @@ export default function Contact() {
             variants={reveal}
             className="min-h-[1.7em] font-[family-name:var(--font-space-grotesk)] text-[clamp(3.5rem,9vw,8rem)] font-bold leading-[0.85] tracking-[-0.06em] text-[#F5F5F5]"
           >
-            <TypingText
-              renderText={(text) => (
-                <>
-                  {text.slice(0, 5)}
-                  {text.length > 6 && (
-                    <>
-                      <br />
-                      <span className="bg-gradient-to-r from-[#737373] via-[#A78BFA] to-[#7C3AED] bg-clip-text text-transparent">
-                        {text.slice(6)}
-                      </span>
-                    </>
-                  )}
-                </>
-              )}
-            />
+            Let&apos;s
+            <br />
+            <span className="bg-gradient-to-r from-[#737373] via-[#A78BFA] to-[#7C3AED] bg-clip-text text-transparent">
+              connect.
+            </span>
           </motion.h2>
 
           <motion.p
