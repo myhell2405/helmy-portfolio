@@ -1,134 +1,183 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { usePortfolio } from "@/context/PortfolioContext";
+import SpotlightCard from "@/components/ui/SpotlightCard";
+import ModalShell from "@/components/ui/ModalShell";
 
 const certificates = [
   {
     src: "/images/certificates/Certificate1.jpg",
     label: "KDMI Certificate",
-    isSample: false,
+    tagEn: "National Debate",
+    tagId: "Debat Nasional",
     isPortrait: false,
   },
   {
     src: "/images/certificates/Certificate2.jpg",
     label: "P2MW Certificate",
-    isSample: false,
+    tagEn: "Entrepreneurship",
+    tagId: "Kewirausahaan",
     isPortrait: true,
   },
   {
     src: "/images/certificates/Certificate3.png",
     label: "TOEFL Certificate",
-    isSample: false,
+    tagEn: "English Proficiency",
+    tagId: "Kemampuan Bahasa Inggris",
     isPortrait: true,
   },
 ];
 
 export default function Certificates() {
+  const { t, unlockAchievement } = usePortfolio();
+  const shouldReduceMotion = useReducedMotion();
   const [selectedCertificate, setSelectedCertificate] =
     useState<(typeof certificates)[number] | null>(null);
-
-  useEffect(() => {
-    if (!selectedCertificate) return;
-
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelectedCertificate(null);
-    };
-
-    document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
-  }, [selectedCertificate]);
 
   return (
     <section
       id="certificates"
-      className="relative overflow-hidden px-6 py-10 md:py-24"
+      className="relative overflow-hidden px-6 py-12 md:py-24"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute right-0 top-1/4 h-80 w-80 rounded-full bg-[#7C3AED]/8 blur-[110px]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-1/4 h-80 w-80 rounded-full bg-[var(--accent)]/10 blur-[120px]"
+      />
 
       <div className="relative mx-auto max-w-7xl">
-        <div className="mb-8 grid gap-5 md:mb-14 lg:grid-cols-[1fr_0.6fr] lg:items-end">
+        <div className="mb-8 grid gap-5 md:mb-12 lg:grid-cols-[1fr_0.65fr] lg:items-end">
           <div>
             <div className="mb-4 flex items-center gap-3">
-              <span className="h-px w-10 bg-[#7C3AED]" />
-              <p className="text-sm font-medium uppercase tracking-[0.25em] text-[#A1A1A1]">
-                Certificates
+              <span className="h-px w-10 bg-[var(--accent)]" />
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-[var(--accent-light)]">
+                {t("05 // Certificates", "05 // Sertifikat")}
               </p>
             </div>
 
-            <h2 className="max-w-4xl font-[family-name:var(--font-space-grotesk)] text-4xl font-bold leading-[0.95] tracking-[-0.04em] text-[#F5F5F5] md:text-6xl lg:text-7xl">
-              Learning, backed by
+            <h2 className="max-w-4xl font-[family-name:var(--font-space-grotesk)] text-4xl font-bold leading-[0.95] tracking-[-0.04em] text-[var(--text)] md:text-6xl">
+              {t("Learning, backed by", "Pembelajaran, didukung oleh")}
               <br />
-              <span className="text-[#737373]">recognized progress.</span>
+              <span className="text-[var(--text-dim)]">
+                {t("recognized progress.", "pencapaian yang diakui.")}
+              </span>
             </h2>
           </div>
 
+          <p className="max-w-md text-sm leading-6 text-[var(--text-muted)] lg:justify-self-end lg:text-right">
+            {t(
+              "Verified credentials across national debate competition, entrepreneurship funding, and English proficiency.",
+              "Kredensial terverifikasi dari kompetisi debat nasional, pendanaan kewirausahaan, dan kemahiran bahasa Inggris.",
+            )}
+          </p>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {certificates.map((certificate) => (
-            <button
+          {certificates.map((certificate, index) => (
+            <motion.div
               key={certificate.src}
-              type="button"
-              aria-label={`View ${certificate.label}`}
-              onClick={() => setSelectedCertificate(certificate)}
-              className="text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A78BFA]"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.45,
+                delay: shouldReduceMotion ? 0 : index * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
-              <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[#2A2A2A] bg-[#111111]">
-                <Image
-                  src={certificate.src}
-                  alt={certificate.label}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover"
-                />
-              </span>
-              <span className="mt-3 block text-sm text-[#A1A1A1]">
-                {certificate.label}
-              </span>
-            </button>
+              <SpotlightCard className="p-3">
+                <button
+                  type="button"
+                  aria-label={`View ${certificate.label}`}
+                  onClick={() => {
+                    unlockAchievement("analyst");
+                    setSelectedCertificate(certificate);
+                  }}
+                  className="group block w-full text-left focus-visible:outline-none"
+                >
+                  <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]">
+                    <Image
+                      src={certificate.src}
+                      alt={certificate.label}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                    <span className="absolute right-3 top-3 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur-md">
+                      ↗
+                    </span>
+                  </span>
+
+                  <div className="mt-3 flex items-center justify-between gap-2 px-1 pb-1">
+                    <span className="text-sm font-semibold text-[var(--text)] transition-colors group-hover:text-[var(--accent-light)]">
+                      {certificate.label}
+                    </span>
+                    <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+                      {t(certificate.tagEn, certificate.tagId)}
+                    </span>
+                  </div>
+                </button>
+              </SpotlightCard>
+            </motion.div>
           ))}
         </div>
-        <p className="mt-5 text-center text-xs uppercase tracking-[0.16em] text-[#737373]">
-          Select a certificate to view it full size
-        </p>
+
+        <div className="mt-10 flex flex-col gap-4 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-14">
+          <p className="text-xs uppercase tracking-[0.16em] text-[var(--text-dim)]">
+            {t(
+              "Select any certificate to inspect full size",
+              "Pilih sertifikat untuk melihat ukuran penuh",
+            )}
+          </p>
+          <span className="font-mono text-xs text-[var(--text-dim)]">
+            {t("05 — Certificates", "05 — Sertifikat")}
+          </span>
+        </div>
       </div>
 
-      {selectedCertificate && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Certificate preview"
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md sm:p-8"
-          onClick={() => setSelectedCertificate(null)}
-        >
-          <div
-            className="relative flex max-h-[90vh] w-full max-w-5xl items-center justify-center rounded-2xl border border-white/15 bg-[#0D0D0D] p-3 shadow-2xl sm:p-5"
-            onClick={(event) => event.stopPropagation()}
-          >
+      {/* Lightbox Modal */}
+      <ModalShell
+        isOpen={selectedCertificate !== null}
+        onClose={() => setSelectedCertificate(null)}
+        ariaLabel="Certificate preview"
+        maxWidthClass="max-w-5xl"
+      >
+        {selectedCertificate && (
+          <div className="relative flex flex-col items-center p-4 sm:p-6">
+            <div className="mb-4 flex w-full items-center justify-between gap-4">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--accent-light)]">
+                  {t(selectedCertificate.tagEn, selectedCertificate.tagId)}
+                </p>
+                <h3 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-xl font-semibold text-[var(--text)]">
+                  {selectedCertificate.label}
+                </h3>
+              </div>
+              <button
+                type="button"
+                aria-label={t(
+                  "Close certificate preview",
+                  "Tutup pratinjau sertifikat",
+                )}
+                onClick={() => setSelectedCertificate(null)}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-strong)] text-xl text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+              >
+                ×
+              </button>
+            </div>
+
             <Image
               src={selectedCertificate.src}
               alt={selectedCertificate.label}
               width={selectedCertificate.isPortrait ? 1127 : 1600}
               height={selectedCertificate.isPortrait ? 1600 : 1131}
-              className="max-h-[82vh] w-auto max-w-full rounded-lg object-contain"
+              className="max-h-[75vh] w-auto max-w-full rounded-xl object-contain"
             />
-            {selectedCertificate.isSample && (
-              <p className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-black/75 px-4 py-2 text-center text-xs text-white">
-                Sample image — replace with your real certificate before publishing.
-              </p>
-            )}
-            <button
-              type="button"
-              aria-label="Close certificate preview"
-              onClick={() => setSelectedCertificate(null)}
-              className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/60 text-xl text-white transition-colors hover:border-[#A78BFA] hover:bg-[#7C3AED]"
-            >
-              ×
-            </button>
           </div>
-        </div>
-      )}
+        )}
+      </ModalShell>
     </section>
   );
 }

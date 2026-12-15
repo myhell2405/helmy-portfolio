@@ -1,22 +1,64 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
 :root {
-  --background: #0a0a0a;
-  --foreground: #f5f5f5;
-  --muted: #737373;
-  --border: #1f1f1f;
+  --bg: #06060a;
+  --bg-elevated: #0c0c13;
+  --surface: #11111a;
+  --surface-2: #181825;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f5f5f7;
+  --text-muted: #a1a1b5;
+  --text-dim: #6e6e82;
   --accent: #7c3aed;
+  --accent-light: #a78bfa;
+  --accent-soft: rgba(124, 58, 237, 0.14);
+  --accent-glow: rgba(124, 58, 237, 0.28);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --nav-bg: rgba(11, 13, 22, 0.78);
+  --modal-bg: #0c0d14;
+}
+
+html[data-theme="light"] {
+  --bg: #f6f4fc;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #efeaf9;
+  --border: rgba(23, 18, 38, 0.1);
+  --border-strong: rgba(23, 18, 38, 0.18);
+  --text: #161224;
+  --text-muted: #524b66;
+  --text-dim: #797191;
+  --accent: #6d28d9;
+  --accent-light: #7c3aed;
+  --accent-soft: rgba(109, 40, 217, 0.1);
+  --accent-glow: rgba(109, 40, 217, 0.18);
+  --grid-line: rgba(23, 18, 38, 0.045);
+  --nav-bg: rgba(255, 255, 255, 0.84);
+  --modal-bg: #ffffff;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
   overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 @keyframes typing-caret-blink {
@@ -29,86 +71,34 @@ body {
   animation: typing-caret-blink 1s steps(2, start) infinite;
 }
 
-html[data-theme="light"] {
-  --background: #f6f4fb;
-  --foreground: #171226;
-  --muted: #625b70;
-  --border: #ddd7e8;
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
 }
 
-html[data-theme="light"] main {
-  background: #f6f4fb !important;
-  color: #171226 !important;
+.animate-pulse-ring {
+  animation: pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-html[data-theme="light"] [class~="bg-[#0A0A0A]"],
-html[data-theme="light"] [class~="bg-[#0D0D0D]"] {
-  background-color: #f6f4fb !important;
-}
-
-html[data-theme="light"] [class~="bg-[#111111]"] {
-  background-color: #ffffff !important;
-}
-
-/* Components use Tailwind's arbitrary color utilities. These explicit light
-   surfaces keep compact elements, such as the skill chips, readable too. */
-html[data-theme="light"] #skills .rounded-full,
-html[data-theme="light"] #education .rounded-full,
-html[data-theme="light"] #certificates .rounded-3xl,
-html[data-theme="light"] #projects [role="dialog"] .rounded-3xl,
-html[data-theme="light"] #projects .rounded-2xl,
-html[data-theme="light"] #contact input,
-html[data-theme="light"] #contact textarea {
-  background-color: #ffffff !important;
-  color: #171226 !important;
-}
-
-html[data-theme="light"] #home .cursor-default.rounded-full {
-  background-color: #ffffff !important;
-  border-color: #ded7e9 !important;
-  color: #30283d !important;
-}
-
-html[data-theme="light"] #skills .rounded-full:hover,
-html[data-theme="light"] #education .rounded-full:hover {
-  background-color: #f0ebff !important;
-}
-
-html[data-theme="light"] [class~="bg-[#1F1F1F]"] {
-  background-color: #e9e4f1 !important;
-}
-
-html[data-theme="light"] [class~="border-[#1A1A1A]"],
-html[data-theme="light"] [class~="border-[#1F1F1F]"],
-html[data-theme="light"] [class~="border-[#242424]"],
-html[data-theme="light"] [class~="border-[#262626]"],
-html[data-theme="light"] [class~="border-[#292929]"],
-html[data-theme="light"] [class~="border-[#2A2A2A]"] {
-  border-color: #ded7e9 !important;
-}
-
-html[data-theme="light"] [class~="text-[#F5F5F5]"],
-html[data-theme="light"] [class~="text-[#E5E5E5]"],
-html[data-theme="light"] [class~="text-[#D4D4D4]"] {
-  color: #171226 !important;
-}
-
-html[data-theme="light"] [class~="text-[#A1A1A1]"],
-html[data-theme="light"] [class~="text-[#737373]"],
-html[data-theme="light"] [class~="text-[#525252]"] {
-  color: #625b70 !important;
-}
-
-html[data-theme="light"] ::-webkit-scrollbar-track {
-  background: #f6f4fb;
-}
-
-html[data-theme="light"] ::-webkit-scrollbar-thumb {
-  background: #c9bfda;
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
 ::selection {
-  background: #7c3aed;
+  background: var(--accent);
   color: #ffffff;
 }
 
@@ -118,22 +108,22 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #262626;
+  background: var(--border-strong);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #404040;
+  background: var(--accent);
 }
 
 /* Focus */
 :focus-visible {
-  outline: 1px solid #7c3aed;
-  outline-offset: 4px;
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
 }
 
 /* Smooth image rendering */
@@ -148,7 +138,8 @@ img {
     scroll-behavior: auto;
   }
 
-  .typing-caret {
+  .typing-caret,
+  .animate-pulse-ring {
     animation: none;
   }
 

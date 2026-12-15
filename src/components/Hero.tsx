@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { usePortfolio } from "@/context/PortfolioContext";
+import TypingText from "@/components/TypingText";
 
 const roles = [
   "Business Analyst",
@@ -13,420 +15,322 @@ const roles = [
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
+  const { t, setIsCvOpen, unlockAchievement } = usePortfolio();
+  const shouldReduceMotion = useReducedMotion();
+
+  // 3D tilt motion values for desktop portrait
+  const rawRotateX = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const rotateX = useSpring(rawRotateX, { stiffness: 180, damping: 20 });
+  const rotateY = useSpring(rawRotateY, { stiffness: 180, damping: 20 });
+
+  const handleCardMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    rawRotateX.set(-py * 10);
+    rawRotateY.set(px * 10);
+  };
+
+  const handleCardLeave = () => {
+    rawRotateX.set(0);
+    rawRotateY.set(0);
+  };
+
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-6 pb-16 pt-32 md:pb-24 md:pt-36"
+      className="relative flex min-h-screen items-center overflow-hidden px-6 pb-16 pt-28 md:pb-24 md:pt-32"
     >
       {/* Background effects */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        {/* Base ambient glow */}
-        <div className="absolute left-1/2 top-1/2 h-125 w-125 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#7C3AED]/5 blur-[140px]" />
+        <div className="absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent)]/10 blur-[150px]" />
 
-        {/* Soft moving light wave 1 */}
         <motion.div
-          initial={{
-            x: "-25%",
-            y: "10%",
-            opacity: 0,
-          }}
-          animate={{
-            x: ["-25%", "15%", "-10%", "-25%"],
-            y: ["10%", "-5%", "8%", "10%"],
-            opacity: [0, 0.45, 0.3, 0],
-          }}
-          transition={{
-            duration: 14,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute left-[-15%] top-[15%] h-32 w-[70%] rotate-[-8deg] rounded-full bg-[#7C3AED]/10 blur-[70px]"
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  x: ["-20%", "15%", "-10%", "-20%"],
+                  y: ["8%", "-6%", "6%", "8%"],
+                  opacity: [0.15, 0.45, 0.25, 0.15],
+                }
+          }
+          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute left-[-15%] top-[14%] h-36 w-[70%] -rotate-6 rounded-full bg-[var(--accent)]/12 blur-[75px]"
         />
 
-        {/* Soft moving light wave 2 */}
         <motion.div
-          initial={{
-            x: "20%",
-            y: "0%",
-            opacity: 0,
-          }}
-          animate={{
-            x: ["20%", "-15%", "10%", "20%"],
-            y: ["0%", "12%", "-4%", "0%"],
-            opacity: [0, 0.3, 0.2, 0],
-          }}
-          transition={{
-            duration: 18,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2,
-          }}
-          className="absolute right-[-20%] top-[40%] h-40 w-[75%] rotate-[10deg] rounded-full bg-[#8B5CF6]/8 blur-[90px]"
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  x: ["18%", "-14%", "8%", "18%"],
+                  y: ["0%", "10%", "-5%", "0%"],
+                  opacity: [0.1, 0.3, 0.18, 0.1],
+                }
+          }
+          transition={{ duration: 19, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+          className="absolute right-[-18%] top-[42%] h-40 w-[72%] rotate-6 rounded-full bg-sky-500/10 blur-[95px]"
         />
 
-        {/* Thin horizontal light wave */}
-        <motion.div
-          animate={{
-            x: ["-10%", "15%", "-5%", "-10%"],
-            y: [0, -18, 8, 0],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute left-[-10%] top-[55%] h-16 w-[120%] rotate-[-3deg] rounded-full bg-[#7C3AED]/6 blur-[45px]"
-        />
-
-        {/* Subtle grid */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{
-            duration: 1.8,
-            delay: 0.2,
-          }}
-          className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-size-[80px_80px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]"
-        />
+        <div className="bg-grid-pattern absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_22%,transparent_75%)]" />
       </div>
 
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1fr_420px] lg:gap-20">
-        {/* Left content */}
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1fr_420px] lg:gap-16">
+        {/* Left Content */}
         <div>
-          {/* Eyebrow */}
+          {/* Status + Eyebrow */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.15,
-              ease,
-            }}
-            className="mb-8 flex items-center gap-3"
+            transition={{ duration: 0.6, delay: 0.1, ease }}
+            className="mb-7 flex flex-wrap items-center gap-3"
           >
-            <motion.span
-              initial={{ width: 0 }}
-              animate={{ width: 40 }}
-              transition={{
-                duration: 0.7,
-                delay: 0.35,
-                ease,
-              }}
-              className="h-px bg-[#7C3AED]"
-            />
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              {t("Available for impact", "Siap berkontribusi")}
+            </span>
 
-            <p className="text-sm font-medium uppercase tracking-[0.25em] text-[#A1A1A1]">
-              Hello, I&apos;m
+            <span className="h-px w-8 bg-[var(--accent)]" />
+
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-[var(--text-muted)]">
+              {t("Hello, I'm", "Halo, saya")}
             </p>
           </motion.div>
 
-          {/* Name */}
+          {/* Kinetic Display Name */}
           <motion.h1
             initial="hidden"
             animate="visible"
             variants={{
               hidden: {},
               visible: {
-                transition: {
-                  staggerChildren: 0.1,
-                  delayChildren: 0.25,
-                },
+                transition: { staggerChildren: 0.08, delayChildren: 0.15 },
               },
             }}
-            className="font-[family-name:var(--font-space-grotesk)] text-[clamp(3.5rem,11vw,9rem)] font-bold leading-[0.85] tracking-[-0.06em]"
+            className="font-[family-name:var(--font-space-grotesk)] text-[clamp(3.3rem,10.5vw,8.25rem)] font-bold leading-[0.86] tracking-[-0.06em] text-[var(--text)]"
           >
             <motion.span
               variants={{
-                hidden: {
-                  opacity: 0,
-                  y: 40,
-                },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  transition: {
-                    duration: 0.8,
-                    ease,
-                  },
-                },
+                hidden: { opacity: 0, y: 36 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
               }}
               className="block"
             >
               HELMY
             </motion.span>
-
             <motion.span
               variants={{
-                hidden: {
-                  opacity: 0,
-                  y: 40,
-                },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  transition: {
-                    duration: 0.8,
-                    ease,
-                  },
-                },
+                hidden: { opacity: 0, y: 36 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
               }}
               className="block"
             >
               AKRIM
-              <span className="text-[#7C3AED]">.</span>
+              <span className="bg-gradient-to-tr from-[var(--accent)] to-sky-400 bg-clip-text text-transparent">
+                .
+              </span>
             </motion.span>
           </motion.h1>
 
-          {/* Mobile profile image */}
+          {/* Mobile Profile Card */}
           <motion.div
-            initial={{ opacity: 0, y: 35, scale: 0.97 }}
+            initial={{ opacity: 0, y: 28, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{
-              duration: 0.9,
-              delay: 0.55,
-              ease,
-            }}
-            className="relative mt-10 w-full sm:mt-12 lg:hidden"
+            transition={{ duration: 0.75, delay: 0.35, ease }}
+            className="relative mt-9 w-full sm:mt-11 lg:hidden"
           >
-            {/* Static violet glow */}
             <div
               aria-hidden="true"
-              className="absolute -inset-5 rounded-[2rem] bg-[#7C3AED]/8 blur-3xl"
+              className="absolute -inset-4 rounded-[2rem] bg-[var(--accent)]/12 blur-3xl"
             />
-
-            <div className="group relative mx-auto aspect-[4/5] w-full max-w-85 overflow-hidden rounded-[2rem] border border-[#262626] bg-[#111111]">
+            <div className="group relative mx-auto aspect-[4/5] w-full max-w-[330px] overflow-hidden rounded-[2rem] border border-[var(--border-strong)] bg-[var(--surface)]">
               <Image
                 src="/images/profile.jpg"
                 alt="Helmy Akrim"
                 fill
                 priority
-                sizes="(max-width: 640px) 85vw, 340px"
+                sizes="(max-width: 640px) 85vw, 330px"
                 className="object-cover object-[50%_32%] transition-transform duration-700 group-hover:scale-[1.03]"
               />
-
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/40 via-transparent to-transparent" />
-
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.5,
-                  delay: 1,
-                  ease,
-                }}
-                className="absolute bottom-5 left-5 rounded-full border border-white/10 bg-black/40 px-4 py-2 text-xs text-white/70 backdrop-blur-md"
-              >
-                HELMY AKRIM
-              </motion.div>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl border border-white/15 bg-black/50 px-4 py-2.5 text-xs text-white backdrop-blur-md">
+                <span className="font-mono font-semibold tracking-wider">HELMY AKRIM, S.Kom</span>
+                <span className="font-mono text-[10px] text-[#C4B5FD]">IS · 3.63</span>
+              </div>
             </div>
           </motion.div>
 
-          {/* Positioning */}
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.7,
-              ease,
-            }}
-            className="mt-10 max-w-3xl md:mt-12"
-          >
-            <p className="font-[family-name:var(--font-space-grotesk)] text-xl font-medium leading-tight text-[#F5F5F5] md:text-3xl">
-              Business Analyst × System Analyst × Software Developer × Data Analyst
-            </p>
-
-            <p className="mt-5 max-w-2xl text-base leading-7 text-[#A1A1A1] md:text-lg">
-              I analyze business processes, design scalable systems, build robust software, and uncover actionable insights from data.
-            </p>
-          </motion.div>
-
-          {/* Role tags */}
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: {},
-              visible: {
-                transition: {
-                  staggerChildren: 0.08,
-                  delayChildren: 0.85,
-                },
-              },
-            }}
-            className="mt-6 flex flex-wrap gap-2"
-          >
-            {roles.map((role) => (
-              <motion.span
-                key={role}
-                variants={{
-                  hidden: {
-                    opacity: 0,
-                    y: 10,
-                  },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    transition: {
-                      duration: 0.4,
-                      ease,
-                    },
-                  },
-                }}
-                whileHover={{
-                  y: -2,
-                  borderColor: "rgba(124, 58, 237, 0.6)",
-                  color: "var(--foreground)",
-                }}
-                className="cursor-default rounded-full border border-[#262626] bg-[#111111]/80 px-3 py-1.5 text-xs text-[#A1A1A1] backdrop-blur-sm transition-colors"
-              >
-                {role}
-              </motion.span>
-            ))}
-          </motion.div>
-
-          {/* CTA */}
+          {/* Positioning + Live Typing Role Switcher */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: 1.05,
-              ease,
-            }}
-            className="mt-8 flex flex-wrap gap-3 md:mt-10 md:gap-4"
+            transition={{ duration: 0.65, delay: 0.45, ease }}
+            className="mt-9 max-w-3xl md:mt-11"
+          >
+            <div className="flex flex-wrap items-center gap-2 font-[family-name:var(--font-space-grotesk)] text-xl font-semibold leading-tight text-[var(--text)] md:text-3xl">
+              <span className="text-[var(--text-muted)]">
+                {t("Specialized as", "Spesialisasi")}
+              </span>
+              <span className="bg-gradient-to-r from-[var(--accent-light)] to-sky-400 bg-clip-text text-transparent">
+                <TypingText
+                  texts={roles}
+                  typingSpeed={75}
+                  deletingSpeed={40}
+                  pauseDuration={1500}
+                />
+              </span>
+            </div>
+
+            <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--text-muted)] md:text-lg">
+              {t(
+                "I analyze business processes, design scalable systems, build robust software, and uncover actionable insights from data.",
+                "Saya menganalisis proses bisnis, merancang sistem terukur, membangun perangkat lunak handal, dan menggali insight bermanfaat dari data.",
+              )}
+            </p>
+          </motion.div>
+
+          {/* Role Chips */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.55, ease }}
+            className="mt-6 flex flex-wrap gap-2"
+          >
+            {roles.map((role) => (
+              <span
+                key={role}
+                className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 font-mono text-[11px] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)]/60 hover:text-[var(--text)]"
+              >
+                {role}
+              </span>
+            ))}
+          </motion.div>
+
+          {/* CTA Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.65, ease }}
+            className="mt-8 flex flex-wrap items-center gap-3 md:mt-10"
           >
             <motion.a
               href="#projects"
-              whileHover={{
-                y: -3,
-              }}
-              whileTap={{
-                scale: 0.97,
-              }}
-              className="group inline-flex items-center gap-3 rounded-full bg-[#F5F5F5] px-6 py-3.5 text-sm font-semibold text-[#0A0A0A] transition-all duration-300 hover:bg-[#7C3AED] hover:text-white"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="group inline-flex items-center gap-2.5 rounded-full bg-[var(--text)] px-6 py-3.5 text-sm font-semibold text-[var(--bg)] transition-colors duration-300 hover:bg-[var(--accent)] hover:text-white"
             >
-              View Projects
-
-              <motion.span
-                whileHover={{ x: 4 }}
-                className="transition-transform duration-300"
-              >
+              {t("View Projects", "Lihat Proyek")}
+              <span className="transition-transform duration-300 group-hover:translate-x-1">
                 →
-              </motion.span>
+              </span>
             </motion.a>
 
             <motion.a
-              href="/CV%20Helmy%20Akrim%20S.Kom.pdf"
-              target="_blank"
-              rel="noreferrer"
-              whileHover={{
-                y: -3,
-              }}
-              whileTap={{
-                scale: 0.97,
-              }}
-              className="inline-flex items-center gap-3 rounded-full border border-[#262626] px-6 py-3.5 text-sm font-semibold text-[#F5F5F5] transition-all duration-300 hover:border-[#7C3AED] hover:text-[#7C3AED]"
+              href="#arena"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/50 bg-[var(--accent-soft)] px-5 py-3.5 text-sm font-semibold text-[var(--accent-light)] transition-colors hover:bg-[var(--accent)] hover:text-white"
             >
-              Download CV
-
-              <span>↓</span>
+              <span>⚡</span>
+              {t("Play Cyber Arena", "Main Cyber Arena")}
             </motion.a>
+
+            <motion.button
+              type="button"
+              onClick={() => {
+                unlockAchievement("connector");
+                setIsCvOpen(true);
+              }}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-3.5 text-sm font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-light)]"
+            >
+              {t("Preview CV", "Lihat CV")}
+              <span aria-hidden="true">↗</span>
+            </motion.button>
           </motion.div>
         </div>
 
-        {/* Desktop profile image */}
+        {/* Desktop 3D Tilt Profile Card */}
         <motion.div
-          initial={{
-            opacity: 0,
-            x: 40,
-            scale: 0.94,
-          }}
-          animate={{
-            opacity: 1,
-            x: 0,
-            scale: 1,
-          }}
-          transition={{
-            duration: 1,
-            delay: 0.45,
-            ease,
-          }}
-          className="relative mx-auto hidden w-full max-w-105 lg:mx-0 lg:block"
+          initial={{ opacity: 0, x: 36, scale: 0.95 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ duration: 0.85, delay: 0.3, ease }}
+          style={{ perspective: 1000 }}
+          className="relative mx-auto hidden w-full max-w-[410px] lg:mx-0 lg:block"
         >
-          {/* Static violet glow */}
           <div
             aria-hidden="true"
-            className="absolute -inset-6 rounded-[2rem] bg-[#7C3AED]/8 blur-3xl"
+            className="absolute -inset-6 rounded-[2.2rem] bg-[var(--accent)]/14 blur-3xl"
           />
 
-          {/* Image frame */}
           <motion.div
-            whileHover={{
-              y: -4,
-            }}
-            transition={{
-              duration: 0.4,
-              ease,
-            }}
-            className="group relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-[#262626] bg-[#111111]"
+            onMouseMove={handleCardMove}
+            onMouseLeave={handleCardLeave}
+            style={{ rotateX, rotateY }}
+            className="group relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-[var(--border-strong)] bg-[var(--surface)] shadow-[0_30px_80px_rgba(0,0,0,0.45)]"
           >
             <Image
               src="/images/profile.jpg"
               alt="Helmy Akrim"
               fill
               priority
-              sizes="420px"
+              sizes="410px"
               className="object-cover object-[50%_35%] transition-transform duration-700 group-hover:scale-[1.03]"
             />
 
-            {/* Subtle overlay */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/40 via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15" />
 
-            {/* Image label */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.5,
-                delay: 1,
-                ease,
-              }}
-              className="absolute bottom-5 left-5 rounded-full border border-white/10 bg-black/40 px-4 py-2 text-xs text-white/70 backdrop-blur-md"
-            >
-              HELMY AKRIM
-            </motion.div>
+            {/* HUD Corner Reticles */}
+            <div className="pointer-events-none absolute inset-4 rounded-[1.4rem] border border-white/10" />
+            <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/85 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              SYS.ONLINE
+            </div>
+
+            <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-2xl border border-white/15 bg-black/50 px-4 py-3 text-white backdrop-blur-md">
+              <div>
+                <p className="font-mono text-xs font-semibold tracking-wider">
+                  HELMY AKRIM, S.Kom
+                </p>
+                <p className="mt-0.5 font-mono text-[10px] text-white/65">
+                  BA · SA · DEV · DATA
+                </p>
+              </div>
+              <span className="rounded-lg border border-[#A78BFA]/40 bg-[#7C3AED]/25 px-2.5 py-1 font-mono text-[10px] font-bold text-[#DDD6FE]">
+                01 // ID
+              </span>
+            </div>
           </motion.div>
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Scroll Indicator */}
       <motion.a
-        href="#skills"
+        href="#arena"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{
-          duration: 0.8,
-          delay: 1.5,
-        }}
-        className="absolute bottom-8 right-8 hidden items-center gap-3 text-xs uppercase tracking-[0.2em] text-[#525252] transition-colors hover:text-[#A1A1A1] lg:flex"
+        transition={{ duration: 0.7, delay: 1 }}
+        className="absolute bottom-8 right-8 hidden items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-dim)] transition-colors hover:text-[var(--text)] lg:flex"
       >
-        Scroll to explore
-
+        {t("Enter Arena", "Masuk Arena")}
         <motion.span
-          animate={{
-            scaleY: [1, 1.35, 1],
-            opacity: [0.5, 1, 0.5],
-          }}
-          transition={{
-            duration: 1.8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="h-10 w-px origin-top bg-[#262626]"
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : { scaleY: [1, 1.35, 1], opacity: [0.45, 1, 0.45] }
+          }
+          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          className="h-10 w-px origin-top bg-[var(--accent-light)]"
         />
       </motion.a>
     </section>

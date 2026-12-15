@@ -1,190 +1,221 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { usePortfolio } from "@/context/PortfolioContext";
+import SpotlightCard from "@/components/ui/SpotlightCard";
+import ModalShell from "@/components/ui/ModalShell";
 
-const education = [
-  {
-    period: "2022 — 2026",
-    degree: "Bachelor of Information Systems",
-    institution: "Universitas Metamedia",
-    description:
-      "Studied information systems with a focus on system analysis, databases, software development, and digital solutions.",
-    highlights: [
-      "Information Systems",
-      "Database Management",
-      "System Analysis & Design",
-      "Web Development",
-      "Data Analytics",
-    ],
-  },
+const highlights = [
+  { en: "Information Systems", id: "Sistem Informasi" },
+  { en: "Database Management", id: "Manajemen Basis Data" },
+  { en: "System Analysis & Design", id: "Analisis & Desain Sistem" },
+  { en: "Web Development", id: "Pengembangan Web" },
+  { en: "Data Analytics", id: "Analitik Data" },
 ];
 
 export default function Education() {
+  const { t, unlockAchievement } = usePortfolio();
   const [isTranscriptOpen, setIsTranscriptOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (!isTranscriptOpen) return;
-
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsTranscriptOpen(false);
-    };
-
-    document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
-  }, [isTranscriptOpen]);
+  // GPA 3.63 / 4.00 => 90.75% circumference
+  const radius = 32;
+  const circumference = 2 * Math.PI * radius;
+  const gpaRatio = 3.63 / 4.0;
+  const dashOffset = circumference * (1 - gpaRatio);
 
   return (
     <section
       id="education"
-      className="relative overflow-hidden px-6 py-10 md:py-24"
+      className="relative overflow-hidden px-6 py-12 md:py-24"
     >
       <div className="mx-auto max-w-7xl">
         {/* Header */}
-        <div className="mb-8 grid gap-5 md:mb-14 lg:grid-cols-[1fr_0.6fr] lg:items-end">
+        <div className="mb-8 grid gap-5 md:mb-12 lg:grid-cols-[1fr_0.65fr] lg:items-end">
           <div>
             <div className="mb-4 flex items-center gap-3">
-              <span className="h-px w-10 bg-[#7C3AED]" />
-
-              <p className="text-sm font-medium uppercase tracking-[0.25em] text-[#A1A1A1]">
-                Education
+              <span className="h-px w-10 bg-[var(--accent)]" />
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-[var(--accent-light)]">
+                {t("04 // Education", "04 // Pendidikan")}
               </p>
             </div>
 
-            <h2 className="max-w-4xl font-[family-name:var(--font-space-grotesk)] text-4xl font-bold leading-[0.95] tracking-[-0.04em] text-[#F5F5F5] md:text-6xl lg:text-7xl">
-              Academic foundation
+            <h2 className="max-w-4xl font-[family-name:var(--font-space-grotesk)] text-4xl font-bold leading-[0.95] tracking-[-0.04em] text-[var(--text)] md:text-6xl">
+              {t("Academic foundation", "Fondasi akademis")}
               <br />
-              <span className="text-[#737373]">
-                that shaped how I think.
+              <span className="text-[var(--text-dim)]">
+                {t("that shaped how I think.", "yang membentuk cara berpikir.")}
               </span>
             </h2>
           </div>
 
-          <p className="max-w-md text-sm leading-6 text-[#737373] lg:justify-self-end lg:text-right">
-            Education gave me the foundation to understand systems,
-            technology, and the problems they are built to solve.
+          <p className="max-w-md text-sm leading-6 text-[var(--text-muted)] lg:justify-self-end lg:text-right">
+            {t(
+              "Education gave me the foundation to understand systems, technology, and the problems they are built to solve.",
+              "Pendidikan memberi saya fondasi untuk memahami sistem, teknologi, dan masalah yang ingin diselesaikannya.",
+            )}
           </p>
         </div>
 
-        {/* Education timeline */}
-        <div className="border-t border-[#1F1F1F]">
-          {education.map((item) => (
-            <article
-              key={item.degree}
-              className="grid gap-5 border-b border-[#1F1F1F] py-7 md:py-10 lg:grid-cols-[180px_1fr] lg:gap-14"
-            >
-              {/* Period */}
+        {/* Education Bento Card */}
+        <SpotlightCard className="p-6 sm:p-10">
+          <article className="grid gap-8 lg:grid-cols-[220px_1fr] lg:gap-12">
+            {/* Period & GPA Ring */}
+            <div className="flex flex-row items-center justify-between gap-4 lg:flex-col lg:items-start lg:justify-start">
               <div>
-                <p className="text-sm font-medium text-[#737373]">
-                  {item.period}
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--text-dim)]">
+                  {t("Timeline", "Periode")}
                 </p>
-
-                <div className="mt-4 hidden h-px w-12 bg-[#7C3AED] lg:block" />
+                <p className="mt-1 font-mono text-base font-semibold text-[var(--text)]">
+                  2022 — 2026
+                </p>
+                <div className="mt-3 hidden h-px w-12 bg-[var(--accent)] lg:block" />
               </div>
 
-              {/* Main content */}
-              <div>
-                <p className="mb-3 text-xs uppercase tracking-[0.18em] text-[#525252]">
-                  Bachelor&apos;s Degree
-                </p>
+              {/* Animated GPA Ring */}
+              <div className="flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] px-4 py-3 lg:mt-6">
+                <div className="relative flex h-20 w-20 items-center justify-center">
+                  <svg className="h-20 w-20 -rotate-90" viewBox="0 0 80 80">
+                    <circle
+                      cx="40"
+                      cy="40"
+                      r={radius}
+                      fill="none"
+                      stroke="var(--border-strong)"
+                      strokeWidth="6"
+                    />
+                    <motion.circle
+                      cx="40"
+                      cy="40"
+                      r={radius}
+                      fill="none"
+                      stroke="var(--accent-light)"
+                      strokeWidth="6"
+                      strokeLinecap="round"
+                      strokeDasharray={circumference}
+                      initial={{ strokeDashoffset: shouldReduceMotion ? dashOffset : circumference }}
+                      whileInView={{ strokeDashoffset: dashOffset }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                  </svg>
+                  <span className="absolute font-mono text-sm font-bold text-[var(--text)]">
+                    3.63
+                  </span>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent-light)]">
+                    {t("GPA / IPK", "IPK")}
+                  </p>
+                  <p className="mt-0.5 font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-[var(--text)]">
+                    3.63 / 4.00
+                  </p>
+                  <p className="font-mono text-[10px] text-[var(--text-dim)]">
+                    S.Kom
+                  </p>
+                </div>
+              </div>
+            </div>
 
-                <h3 className="font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold tracking-tight text-[#F5F5F5] md:text-4xl">
-                  {item.degree}
-                </h3>
+            {/* Main Content */}
+            <div>
+              <p className="mb-2 font-mono text-xs uppercase tracking-[0.18em] text-[var(--text-dim)]">
+                {t("Bachelor's Degree", "Sarjana (S1)")}
+              </p>
 
-                <p className="mt-2 text-base text-[#A78BFA]">
-                  {item.institution}
-                </p>
+              <h3 className="font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold tracking-tight text-[var(--text)] md:text-4xl">
+                {t("Bachelor of Information Systems", "Sarjana Sistem Informasi")}
+              </h3>
 
-                <p className="mt-4 max-w-2xl text-sm leading-7 text-[#737373] md:text-base">
-                  {item.description}
-                </p>
+              <p className="mt-2 text-base font-medium text-[var(--accent-light)]">
+                Universitas Metamedia
+              </p>
 
-                <div className="mt-6 flex flex-wrap gap-2">
-                  <div className="rounded-2xl border border-[#7C3AED]/35 bg-[#7C3AED]/10 px-5 py-3">
-                    <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#A78BFA]">
-                      GPA / IPK
-                    </p>
-                    <p className="mt-1 font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold text-[#F5F5F5]">
-                      3.63 / 4.00
-                    </p>
-                  </div>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--text-muted)] md:text-base">
+                {t(
+                  "Studied information systems with a focus on system analysis, databases, software development, and digital solutions.",
+                  "Mempelajari sistem informasi dengan fokus pada analisis sistem, basis data, pengembangan perangkat lunak, dan solusi digital.",
+                )}
+              </p>
 
-                  <button
-                    type="button"
-                    onClick={() => setIsTranscriptOpen(true)}
-                    className="inline-flex items-center gap-3 self-stretch rounded-2xl border border-[#262626] bg-[#111111] px-5 py-3 text-sm font-medium text-[#D4D4D4] transition-colors hover:border-[#7C3AED]/60 hover:text-[#C4B5FD]"
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    unlockAchievement("connector");
+                    setIsTranscriptOpen(true);
+                  }}
+                  className="inline-flex items-center gap-2.5 rounded-full border border-[var(--accent)]/50 bg-[var(--accent-soft)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-light)] transition-colors hover:bg-[var(--accent)] hover:text-white"
+                >
+                  <span aria-hidden="true">↗</span>
+                  {t("View academic transcript", "Lihat transkrip akademik")}
+                </button>
+              </div>
+
+              {/* Academic highlights */}
+              <div className="mt-7 flex flex-wrap gap-2">
+                {highlights.map((item) => (
+                  <span
+                    key={item.en}
+                    className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2 text-xs text-[var(--text-muted)]"
                   >
-                    <span aria-hidden="true">↗</span>
-                    View academic transcript
-                  </button>
-                </div>
-
-                {/* Academic highlights */}
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {item.highlights.map((highlight) => (
-                    <span
-                      key={highlight}
-                      className="rounded-full border border-[#262626] bg-[#111111] px-3.5 py-2 text-xs text-[#A1A1A1]"
-                    >
-                      {highlight}
-                    </span>
-                  ))}
-                </div>
+                    {t(item.en, item.id)}
+                  </span>
+                ))}
               </div>
-            </article>
-          ))}
-        </div>
+            </div>
+          </article>
+        </SpotlightCard>
 
         {/* Bottom statement */}
-        <div className="mt-10 flex flex-col gap-4 border-t border-[#1F1F1F] pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-16">
-          <p className="max-w-xl text-sm leading-6 text-[#737373]">
-            The degree is only the foundation. Continuous learning and
-            practical projects are where the real growth happens.
+        <div className="mt-10 flex flex-col gap-4 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-14">
+          <p className="max-w-xl text-sm leading-6 text-[var(--text-muted)]">
+            {t(
+              "The degree is only the foundation. Continuous learning and practical projects are where the real growth happens.",
+              "Gelar hanyalah fondasi. Pembelajaran berkelanjutan dan proyek praktik adalah tempat pertumbuhan nyata terjadi.",
+            )}
           </p>
 
-          <span className="text-sm text-[#525252]">
-            03 — Education
+          <span className="font-mono text-xs text-[var(--text-dim)]">
+            {t("04 — Education", "04 — Pendidikan")}
           </span>
         </div>
       </div>
 
-      {isTranscriptOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="transcript-preview-title"
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md sm:p-8"
-          onClick={() => setIsTranscriptOpen(false)}
-        >
-          <div
-            className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0D0D0D] shadow-2xl"
-            onClick={(event) => event.stopPropagation()}
+      {/* Transcript Modal */}
+      <ModalShell
+        isOpen={isTranscriptOpen}
+        onClose={() => setIsTranscriptOpen(false)}
+        ariaLabelledBy="transcript-preview-title"
+        maxWidthClass="max-w-4xl"
+      >
+        <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] px-5 py-4 sm:px-6">
+          <h2
+            id="transcript-preview-title"
+            className="font-[family-name:var(--font-space-grotesk)] text-xl font-semibold text-[var(--text)]"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
-              <h2
-                id="transcript-preview-title"
-                className="font-[family-name:var(--font-space-grotesk)] text-xl font-semibold text-white"
-              >
-                Academic Transcript
-              </h2>
-              <button
-                type="button"
-                aria-label="Close academic transcript preview"
-                onClick={() => setIsTranscriptOpen(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-xl text-white transition-colors hover:border-[#A78BFA] hover:bg-[#7C3AED]"
-              >
-                ×
-              </button>
-            </div>
-
-            <iframe
-              src="/documents/transcript-sample.pdf"
-              title="Academic transcript preview"
-              className="h-[65vh] min-h-[420px] w-full bg-white"
-            />
-          </div>
+            {t("Academic Transcript", "Transkrip Akademik")}
+          </h2>
+          <button
+            type="button"
+            aria-label={t(
+              "Close academic transcript preview",
+              "Tutup pratinjau transkrip akademik",
+            )}
+            onClick={() => setIsTranscriptOpen(false)}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-strong)] text-xl text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+          >
+            ×
+          </button>
         </div>
-      )}
+
+        <iframe
+          src="/documents/transcript-sample.pdf"
+          title="Academic transcript preview"
+          className="h-[65vh] min-h-[420px] w-full bg-white"
+        />
+      </ModalShell>
     </section>
   );
 }
