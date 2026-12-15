@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import SpotlightCard from "@/components/ui/SpotlightCard";
+import { BlurReveal, ParallaxFrame } from "@/components/ui/MotionPrimitives";
 
 const socials = [
   {
@@ -98,7 +99,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden px-6 pb-24 pt-12 md:py-24"
+      className="relative overflow-hidden px-6 py-12 md:py-24"
     >
       {/* Background atmosphere */}
       <div
@@ -114,17 +115,11 @@ export default function Contact() {
 
       <div className="relative mx-auto max-w-7xl">
         {/* Header */}
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-5xl"
-        >
+        <BlurReveal className="max-w-5xl">
           <div className="mb-4 flex items-center gap-3">
             <span className="h-px w-10 bg-[var(--accent)]" />
             <p className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-[var(--accent-light)]">
-              {t("07 // Contact", "07 // Kontak")}
+              {t("06 // Contact", "06 // Kontak")}
             </p>
           </div>
 
@@ -142,12 +137,25 @@ export default function Contact() {
               "Punya ide, peluang, atau sekadar ingin mendiskusikan teknologi dan data? Kotak masuk saya selalu terbuka.",
             )}
           </p>
-        </motion.div>
+        </BlurReveal>
 
         {/* Main contact area */}
         <div className="mt-10 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
           {/* Email Bento Card */}
-          <SpotlightCard className="flex flex-col justify-between p-7 md:p-10">
+          <ParallaxFrame offset={12} className="h-full">
+            <motion.div
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { opacity: 0, y: 22, filter: "blur(8px)" }
+              }
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, amount: 0.15 }}
+              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="h-full"
+            >
+              <SpotlightCard className="flex h-full flex-col justify-between p-7 md:p-10">
             <div>
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
@@ -216,16 +224,31 @@ export default function Contact() {
               </a>
             </div>
           </SpotlightCard>
+            </motion.div>
+          </ParallaxFrame>
 
-          {/* Social cards */}
+          {/* Social cards with staggered slide-in */}
           <div className="flex flex-col gap-3">
             {socials.map((social, index) => (
-              <a
+              <motion.a
                 key={social.name}
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4 transition-all duration-300 hover:translate-x-1 hover:border-[var(--border-strong)]"
+                initial={
+                  shouldReduceMotion
+                    ? false
+                    : { opacity: 0, x: 20, filter: "blur(6px)" }
+                }
+                whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                viewport={{ once: true, amount: 0.2 }}
+                whileHover={shouldReduceMotion ? undefined : { x: 6, scale: 1.01 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.45,
+                  delay: shouldReduceMotion ? 0 : index * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4 backdrop-blur-md transition-colors duration-300 hover:border-[var(--border-strong)]"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
@@ -255,7 +278,7 @@ export default function Contact() {
                     ↗
                   </span>
                 </div>
-              </a>
+              </motion.a>
             ))}
           </div>
         </div>
@@ -299,13 +322,15 @@ export default function Contact() {
           </div>
         </SpotlightCard>
 
-        {/* Footer */}
-        <div className="mt-10 flex flex-col gap-3 border-t border-[var(--border)] pt-6 font-mono text-xs text-[var(--text-dim)] sm:flex-row sm:items-center sm:justify-between">
-          <p>{t("07 — Contact", "07 — Kontak")}</p>
-          <div className="flex items-center gap-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-            <p>Helmy Akrim © 2026</p>
-          </div>
+        {/* Bottom divider */}
+        <div className="mt-10 flex items-center justify-between border-t border-[var(--border)] pt-6 font-mono text-xs text-[var(--text-dim)]">
+          <p>{t("06 — Contact", "06 — Kontak")}</p>
+          <a
+            href="#analytics"
+            className="text-[var(--accent-light)] transition-colors hover:underline"
+          >
+            {t("Continue to Analytics Lab ↓", "Lanjut ke Lab Analitik ↓")}
+          </a>
         </div>
       </div>
     </section>

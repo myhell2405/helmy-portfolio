@@ -7,7 +7,7 @@ import ModalShell from "@/components/ui/ModalShell";
 
 type IconName =
   | "home"
-  | "gamepad"
+  | "chart"
   | "sparkles"
   | "graduation"
   | "badge"
@@ -22,10 +22,10 @@ function DockIcon({ name }: { name: IconName }) {
     home: (
       <path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 21v-6h6v6" />
     ),
-    gamepad: (
+    chart: (
       <>
-        <rect x="2" y="6" width="20" height="12" rx="4" />
-        <path d="M6 12h4M8 10v4M15.5 11h.01M18 13h.01" />
+        <path d="M3 3v18h18" />
+        <path d="m7 14 4-4 4 3 5-6" />
       </>
     ),
     sparkles: (
@@ -92,23 +92,23 @@ export default function Navbar() {
 
   const navItems: { label: string; href: string; icon: IconName }[] = [
     { label: t("Home", "Beranda"), href: "#home", icon: "home" },
-    { label: t("Arena", "Arena"), href: "#arena", icon: "gamepad" },
     { label: t("Skills", "Keahlian"), href: "#skills", icon: "sparkles" },
     { label: t("Education", "Pendidikan"), href: "#education", icon: "graduation" },
     { label: t("Certificates", "Sertifikat"), href: "#certificates", icon: "badge" },
     { label: t("Projects", "Proyek"), href: "#projects", icon: "folder" },
     { label: t("Contact", "Kontak"), href: "#contact", icon: "mail" },
+    { label: t("Analytics", "Analitik"), href: "#analytics", icon: "chart" },
   ];
 
   useEffect(() => {
     const hrefs = [
       "#home",
-      "#arena",
       "#skills",
       "#education",
       "#certificates",
       "#projects",
       "#contact",
+      "#analytics",
     ];
 
     const updateActiveItem = () => {

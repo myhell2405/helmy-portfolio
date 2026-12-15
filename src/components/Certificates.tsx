@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { usePortfolio } from "@/context/PortfolioContext";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import ModalShell from "@/components/ui/ModalShell";
+import { BlurReveal, ParallaxFrame } from "@/components/ui/MotionPrimitives";
 
 const certificates = [
   {
@@ -31,6 +32,8 @@ const certificates = [
   },
 ];
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
 export default function Certificates() {
   const { t, unlockAchievement } = usePortfolio();
   const shouldReduceMotion = useReducedMotion();
@@ -42,18 +45,13 @@ export default function Certificates() {
       id="certificates"
       className="relative overflow-hidden px-6 py-12 md:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-1/4 h-80 w-80 rounded-full bg-[var(--accent)]/10 blur-[120px]"
-      />
-
       <div className="relative mx-auto max-w-7xl">
-        <div className="mb-8 grid gap-5 md:mb-12 lg:grid-cols-[1fr_0.65fr] lg:items-end">
+        <BlurReveal className="mb-8 grid gap-5 md:mb-12 lg:grid-cols-[1fr_0.65fr] lg:items-end">
           <div>
             <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-10 bg-[var(--accent)]" />
               <p className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-[var(--accent-light)]">
-                {t("05 // Certificates", "05 // Sertifikat")}
+                {t("04 // Certificates", "04 // Sertifikat")}
               </p>
             </div>
 
@@ -72,59 +70,73 @@ export default function Certificates() {
               "Kredensial terverifikasi dari kompetisi debat nasional, pendanaan kewirausahaan, dan kemahiran bahasa Inggris.",
             )}
           </p>
-        </div>
+        </BlurReveal>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {certificates.map((certificate, index) => (
-            <motion.div
-              key={certificate.src}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: shouldReduceMotion ? 0 : 0.45,
-                delay: shouldReduceMotion ? 0 : index * 0.08,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <SpotlightCard className="p-3">
-                <button
-                  type="button"
-                  aria-label={`View ${certificate.label}`}
-                  onClick={() => {
-                    unlockAchievement("analyst");
-                    setSelectedCertificate(certificate);
-                  }}
-                  className="group block w-full text-left focus-visible:outline-none"
-                >
-                  <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]">
-                    <Image
-                      src={certificate.src}
-                      alt={certificate.label}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                    />
-                    <span className="absolute right-3 top-3 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur-md">
-                      ↗
+        <ParallaxFrame offset={14}>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {certificates.map((certificate, index) => (
+              <motion.div
+                key={certificate.src}
+                initial={
+                  shouldReduceMotion
+                    ? false
+                    : { opacity: 0, y: 24, filter: "blur(8px)" }
+                }
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                viewport={{ once: true, amount: 0.2 }}
+                whileHover={
+                  shouldReduceMotion ? undefined : { y: -7, scale: 1.015 }
+                }
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.5,
+                  delay: shouldReduceMotion ? 0 : index * 0.09,
+                  ease,
+                }}
+              >
+                <SpotlightCard className="p-3">
+                  <button
+                    type="button"
+                    aria-label={`View ${certificate.label}`}
+                    onClick={() => {
+                      unlockAchievement("analyst");
+                      setSelectedCertificate(certificate);
+                    }}
+                    className="group block w-full text-left focus-visible:outline-none"
+                  >
+                    <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]">
+                      <Image
+                        src={certificate.src}
+                        alt={certificate.label}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                      />
+                      {/* Shimmer sweep on hover */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                      />
+                      <span className="absolute right-3 top-3 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur-md">
+                        ↗
+                      </span>
                     </span>
-                  </span>
 
-                  <div className="mt-3 flex items-center justify-between gap-2 px-1 pb-1">
-                    <span className="text-sm font-semibold text-[var(--text)] transition-colors group-hover:text-[var(--accent-light)]">
-                      {certificate.label}
-                    </span>
-                    <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
-                      {t(certificate.tagEn, certificate.tagId)}
-                    </span>
-                  </div>
-                </button>
-              </SpotlightCard>
-            </motion.div>
-          ))}
-        </div>
+                    <div className="mt-3 flex items-center justify-between gap-2 px-1 pb-1">
+                      <span className="text-sm font-semibold text-[var(--text)] transition-colors group-hover:text-[var(--accent-light)]">
+                        {certificate.label}
+                      </span>
+                      <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+                        {t(certificate.tagEn, certificate.tagId)}
+                      </span>
+                    </div>
+                  </button>
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </div>
+        </ParallaxFrame>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-14">
+        <BlurReveal delay={0.1} className="mt-10 flex flex-col gap-4 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-14">
           <p className="text-xs uppercase tracking-[0.16em] text-[var(--text-dim)]">
             {t(
               "Select any certificate to inspect full size",
@@ -132,9 +144,9 @@ export default function Certificates() {
             )}
           </p>
           <span className="font-mono text-xs text-[var(--text-dim)]">
-            {t("05 — Certificates", "05 — Sertifikat")}
+            {t("04 — Certificates", "04 — Sertifikat")}
           </span>
-        </div>
+        </BlurReveal>
       </div>
 
       {/* Lightbox Modal */}

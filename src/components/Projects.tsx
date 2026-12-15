@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   usePortfolio,
   type ProjectFilter,
 } from "@/context/PortfolioContext";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import ModalShell from "@/components/ui/ModalShell";
+import { BlurReveal } from "@/components/ui/MotionPrimitives";
 
 type ProjectField = Exclude<ProjectFilter, "all">;
 
@@ -299,12 +300,12 @@ export default function Projects() {
     >
       <div className="mx-auto max-w-7xl">
         {/* Header */}
-        <div className="mb-8 grid gap-5 md:mb-12 lg:grid-cols-[1fr_0.65fr] lg:items-end">
+        <BlurReveal className="mb-8 grid gap-5 md:mb-12 lg:grid-cols-[1fr_0.65fr] lg:items-end">
           <div>
             <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-10 bg-[var(--accent)]" />
               <p className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-[var(--accent-light)]">
-                {t("06 // Portfolio Projects", "06 // Proyek Portofolio")}
+                {t("05 // Portfolio Projects", "05 // Proyek Portofolio")}
               </p>
             </div>
 
@@ -323,7 +324,7 @@ export default function Projects() {
               "Koleksi proyek yang mencakup analisis bisnis, arsitektur sistem, rekayasa perangkat lunak, dan analitik data.",
             )}
           </p>
-        </div>
+        </BlurReveal>
 
         {/* Role Filter Tabs with shared layoutId indicator */}
         <div className="mb-8 flex flex-wrap gap-2 md:mb-10">
@@ -371,20 +372,39 @@ export default function Projects() {
           })}
         </div>
 
-        {/* Projects List */}
-        <div className="space-y-4">
-          {filteredProjects.map((project, index) => (
-            <motion.article
-              key={project.number}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{
-                duration: shouldReduceMotion ? 0 : 0.45,
-                delay: shouldReduceMotion ? 0 : Math.min(index * 0.05, 0.25),
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
+        {/* Projects List with smooth AnimatePresence layout reflow */}
+        <motion.div layout className="space-y-4">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, index) => (
+              <motion.article
+                layout={!shouldReduceMotion}
+                key={project.number}
+                initial={
+                  shouldReduceMotion
+                    ? false
+                    : { opacity: 0, y: 20, scale: 0.98, filter: "blur(6px)" }
+                }
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  filter: "blur(0px)",
+                }}
+                exit={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 0.96, filter: "blur(4px)" }
+                }
+                viewport={{ once: true, amount: 0.12 }}
+                whileHover={
+                  shouldReduceMotion ? undefined : { y: -4 }
+                }
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.45,
+                  delay: shouldReduceMotion ? 0 : Math.min(index * 0.04, 0.2),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
               <SpotlightCard className="p-6 sm:p-8">
                 <div className="grid gap-6 lg:grid-cols-[84px_1fr_300px] lg:gap-8">
                   {/* Number + Featured badge */}
@@ -491,8 +511,9 @@ export default function Projects() {
                 </div>
               </SpotlightCard>
             </motion.article>
-          ))}
-        </div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
 
         {/* Footer Note */}
         <div className="mt-12 flex flex-col items-start justify-between gap-6 border-t border-[var(--border)] pt-8 md:flex-row md:items-center">
@@ -504,7 +525,7 @@ export default function Projects() {
               )}
             </p>
             <span className="block font-mono text-xs text-[var(--text-dim)]">
-              {t("06 — Projects", "06 — Proyek")}
+              {t("05 — Projects", "05 — Proyek")}
             </span>
           </div>
 

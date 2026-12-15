@@ -23,7 +23,7 @@ export type AchievementId =
   | "explorer"
   | "analyst"
   | "commander"
-  | "arcade_ace"
+  | "telemetry_master"
   | "connector";
 
 export interface AchievementMeta {
@@ -64,14 +64,14 @@ export const ACHIEVEMENTS: Record<AchievementId, AchievementMeta> = {
     xp: 75,
     icon: "⌘",
   },
-  arcade_ace: {
-    id: "arcade_ace",
-    titleEn: "Neural Defender Ace",
-    titleId: "Jagoan Neural Defender",
-    descEn: "Scored 300+ points in the Cyber-Core Arena!",
-    descId: "Mencapai skor 300+ di Cyber-Core Arena!",
+  telemetry_master: {
+    id: "telemetry_master",
+    titleEn: "Telemetry Explorer",
+    titleId: "Penjelajah Telemetri",
+    descEn: "Explored the interactive Analytics & Telemetry Lab!",
+    descId: "Menjelajahi Lab Analitik & Telemetri interaktif!",
     xp: 150,
-    icon: "⚡",
+    icon: "◈",
   },
   connector: {
     id: "connector",

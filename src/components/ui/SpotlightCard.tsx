@@ -34,7 +34,7 @@ export default function SpotlightCard({
     <div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`group/spotlight relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] transition-colors duration-300 hover:border-[var(--border-strong)] ${className}`}
+      className={`group/spotlight relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] backdrop-blur-md transition-colors duration-300 hover:border-[var(--border-strong)] ${className}`}
     >
       <motion.div
         aria-hidden="true"
