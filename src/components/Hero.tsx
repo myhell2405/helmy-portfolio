@@ -150,7 +150,7 @@ export default function Hero() {
               className="block"
             >
               AKRIM
-              <span className="bg-gradient-to-tr from-[var(--accent)] via-[var(--accent-light)] to-fuchsia-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-tr from-[#4C1D95] via-[#6D28D9] to-[#0EA5E9] bg-clip-text text-transparent">
                 .
               </span>
             </motion.span>
@@ -185,7 +185,7 @@ export default function Hero() {
                 <span className="font-mono font-semibold tracking-wider">
                   HELMY AKRIM, S.Kom
                 </span>
-                <span className="font-mono text-[10px] text-[#C4B5FD]">
+                <span className="font-mono text-[10px] text-[#A5B4FC]">
                   IS · 3.63
                 </span>
               </div>
@@ -207,7 +207,7 @@ export default function Hero() {
               <span className="text-[var(--text-muted)]">
                 {t("Specialized as", "Spesialisasi")}
               </span>
-              <span className="bg-gradient-to-r from-[var(--accent-light)] to-fuchsia-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[var(--accent-light)] via-[#6D28D9] to-[#0EA5E9] bg-clip-text text-transparent">
                 <TypingText
                   texts={roles}
                   typingSpeed={75}
@@ -361,7 +361,7 @@ export default function Hero() {
                   BA · SA · DEV · DATA
                 </p>
               </div>
-              <span className="rounded-lg border border-[#A78BFA]/40 bg-[#7C3AED]/25 px-2.5 py-1 font-mono text-[10px] font-bold text-[#DDD6FE]">
+              <span className="rounded-lg border border-[#8B5CF6]/45 bg-[#4C1D95]/55 px-2.5 py-1 font-mono text-[10px] font-bold text-[#E2E8F0]">
                 01 {"//"} ID
               </span>
             </div>

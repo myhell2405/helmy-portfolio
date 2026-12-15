@@ -16,7 +16,7 @@ const skillGroups = [
       "Translating business needs into actionable technical requirements, user stories, and streamlined workflows.",
     descriptionId:
       "Menerjemahkan kebutuhan bisnis menjadi spesifikasi teknis, user stories, dan alur kerja yang terstruktur.",
-    accent: "#C084FC",
+    accent: "#0EA5E9",
     skills: [
       "Requirement Elicitation",
       "SRS Documentation",
@@ -35,7 +35,7 @@ const skillGroups = [
       "Designing resilient software architectures, relational databases, and clear functional specifications.",
     descriptionId:
       "Merancang arsitektur perangkat lunak yang tangguh, basis data relasional, dan spesifikasi fungsional yang jelas.",
-    accent: "#A78BFA",
+    accent: "#7C3AED",
     skills: [
       "UML Modeling (Use Case, Activity, Sequence)",
       "Database Design (ERD & Normalization)",
@@ -53,7 +53,7 @@ const skillGroups = [
       "Building structured, scalable, and responsive applications across modern web and desktop platforms.",
     descriptionId:
       "Membangun aplikasi terstruktur, skalabel, dan responsif pada platform web dan desktop modern.",
-    accent: "#8B5CF6",
+    accent: "#10B981",
     skills: [
       "Next.js",
       "React",
@@ -75,7 +75,7 @@ const skillGroups = [
       "Transforming complex datasets into actionable insights, automated calculations, and interactive visualizations.",
     descriptionId:
       "Mengubah dataset kompleks menjadi insight bermanfaat, kalkulasi otomatis, dan visualisasi interaktif.",
-    accent: "#DDD6FE",
+    accent: "#6366F1",
     skills: [
       "Python",
       "SQL",

@@ -84,7 +84,7 @@ const DISCIPLINES: {
     filterId: "business-analyst",
     label: "Business Analysis",
     short: "BA",
-    color: "#38BDF8",
+    color: "#0EA5E9",
     projectCount: 1,
   },
   {
@@ -92,7 +92,7 @@ const DISCIPLINES: {
     filterId: "system-analyst",
     label: "System Analysis",
     short: "SA",
-    color: "#A78BFA",
+    color: "#7C3AED",
     projectCount: 4,
   },
   {
@@ -100,7 +100,7 @@ const DISCIPLINES: {
     filterId: "software-developer",
     label: "Software Dev",
     short: "DEV",
-    color: "#34D399",
+    color: "#10B981",
     projectCount: 5,
   },
   {
@@ -108,7 +108,7 @@ const DISCIPLINES: {
     filterId: "data-analyst",
     label: "Data Analytics",
     short: "DATA",
-    color: "#FBBF24",
+    color: "#D97706",
     projectCount: 3,
   },
 ];
@@ -135,7 +135,7 @@ const RADAR_PRESETS: {
     id: "balanced",
     labelEn: "Full Profile",
     labelId: "Profil Penuh",
-    color: "#A78BFA",
+    color: "#6D28D9",
     values: [90, 94, 91, 88, 92, 89],
     summaryEn:
       "Cross-functional bridge connecting stakeholder strategy, system architecture, production code, and data insight.",
@@ -146,7 +146,7 @@ const RADAR_PRESETS: {
     id: "ba",
     labelEn: "Business Analyst",
     labelId: "Business Analyst",
-    color: "#38BDF8",
+    color: "#0EA5E9",
     values: [96, 90, 74, 72, 84, 82],
     summaryEn:
       "Focused on requirement elicitation, SRS documentation, user stories, acceptance criteria, and process mapping.",
@@ -157,7 +157,7 @@ const RADAR_PRESETS: {
     id: "sa",
     labelEn: "System Analyst",
     labelId: "System Analyst",
-    color: "#A78BFA",
+    color: "#7C3AED",
     values: [92, 97, 80, 88, 95, 78],
     summaryEn:
       "Focused on UML modeling, normalized ERD schemas, RBAC security design, and resilient architecture.",
@@ -168,7 +168,7 @@ const RADAR_PRESETS: {
     id: "dev",
     labelEn: "Software Dev",
     labelId: "Software Dev",
-    color: "#34D399",
+    color: "#10B981",
     values: [76, 86, 96, 94, 88, 76],
     summaryEn:
       "Focused on Next.js 16, React 19, TypeScript, Laravel, Electron desktop apps, and Cloudflare edge stacks.",
@@ -179,7 +179,7 @@ const RADAR_PRESETS: {
     id: "data",
     labelEn: "Data Analyst",
     labelId: "Data Analyst",
-    color: "#FBBF24",
+    color: "#D97706",
     values: [82, 84, 74, 72, 95, 96],
     summaryEn:
       "Focused on Python, Pandas, SQL querying, data quality auditing, EDA, and executive Looker Studio dashboards.",
@@ -201,7 +201,7 @@ const STACK_METRICS: {
     category: "System Analyst",
     projects: 4,
     percent: 94,
-    color: "#A78BFA",
+    color: "#6D28D9",
     filterId: "system-analyst",
   },
   {
@@ -209,7 +209,7 @@ const STACK_METRICS: {
     category: "Data Analyst",
     projects: 3,
     percent: 91,
-    color: "#FBBF24",
+    color: "#D97706",
     filterId: "data-analyst",
   },
   {
@@ -217,7 +217,7 @@ const STACK_METRICS: {
     category: "Software Developer",
     projects: 2,
     percent: 93,
-    color: "#38BDF8",
+    color: "#0EA5E9",
     filterId: "software-developer",
   },
   {
@@ -225,7 +225,7 @@ const STACK_METRICS: {
     category: "Software Developer",
     projects: 3,
     percent: 90,
-    color: "#34D399",
+    color: "#10B981",
     filterId: "software-developer",
   },
   {
@@ -233,7 +233,7 @@ const STACK_METRICS: {
     category: "Business Analyst",
     projects: 2,
     percent: 92,
-    color: "#F472B6",
+    color: "#6366F1",
     filterId: "business-analyst",
   },
 ];
@@ -385,7 +385,7 @@ export default function AnalyticsLab() {
             <h2 className="max-w-4xl font-[family-name:var(--font-space-grotesk)] text-4xl font-bold leading-[0.95] tracking-[-0.04em] text-[var(--text)] md:text-6xl">
               {t("Live capability", "Telemetri kapabilitas")}
               <br />
-              <span className="bg-gradient-to-r from-[var(--text-dim)] via-[var(--accent-light)] to-fuchsia-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[var(--text-dim)] via-[var(--accent-light)] to-[#0EA5E9] bg-clip-text text-transparent">
                 {t("& impact telemetry.", "& grafik dampak.")}
               </span>
             </h2>
@@ -457,10 +457,10 @@ export default function AnalyticsLab() {
           {/* Grounded Portfolio KPI Chips */}
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {[
-              { value: "9", labelEn: "Projects", labelId: "Proyek", accent: "#A78BFA" },
-              { value: "4", labelEn: "Disciplines", labelId: "Disiplin", accent: "#38BDF8" },
-              { value: "3.63", labelEn: "GPA / 4.00", labelId: "IPK / 4.00", accent: "#34D399" },
-              { value: "2022–26", labelEn: "Trajectory", labelId: "Rentang", accent: "#FBBF24" },
+              { value: "9", labelEn: "Projects", labelId: "Proyek", accent: "#6D28D9" },
+              { value: "4", labelEn: "Disciplines", labelId: "Disiplin", accent: "#0EA5E9" },
+              { value: "3.63", labelEn: "GPA / 4.00", labelId: "IPK / 4.00", accent: "#10B981" },
+              { value: "2022–26", labelEn: "Trajectory", labelId: "Rentang", accent: "#D97706" },
             ].map((kpi) => (
               <div
                 key={kpi.labelEn}

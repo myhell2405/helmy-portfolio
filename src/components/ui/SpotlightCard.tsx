@@ -12,7 +12,7 @@ interface SpotlightCardProps {
 export default function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(124, 58, 237, 0.16)",
+  spotlightColor = "rgba(91, 33, 182, 0.18)",
 }: SpotlightCardProps) {
   const mouseX = useMotionValue(-400);
   const mouseY = useMotionValue(-400);
