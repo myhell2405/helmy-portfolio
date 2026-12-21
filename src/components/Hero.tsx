@@ -35,6 +35,15 @@ export default function Hero() {
   const leftY = useTransform(scrollYProgress, [0, 1], [0, 70]);
   const portraitY = useTransform(scrollYProgress, [0, 1], [0, -55]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.2]);
+  const lastCommitDate = process.env.NEXT_PUBLIC_LAST_COMMIT_DATE;
+  const formattedCommitDate = lastCommitDate
+    ? new Intl.DateTimeFormat(t("en-US", "id-ID"), {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "Asia/Jakarta",
+      }).format(new Date(lastCommitDate))
+    : null;
 
   // 3D tilt motion values for desktop portrait
   const rawRotateX = useMotionValue(0);
@@ -85,7 +94,7 @@ export default function Hero() {
             }
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.65, delay: 0.1, ease }}
-            className="mb-7 flex flex-wrap items-center gap-3"
+            className="mb-7 flex flex-col items-start gap-3"
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 font-mono text-[11px] text-[var(--text-muted)] backdrop-blur-md">
               <span className="relative flex h-2 w-2">
@@ -95,16 +104,24 @@ export default function Hero() {
               {t("Available for impact", "Siap berkontribusi")}
             </span>
 
-            <motion.span
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.7, delay: 0.25, ease }}
-              className="h-px w-8 origin-left bg-[var(--accent)]"
-            />
+            {formattedCommitDate && (
+              <p className="pl-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-dim)]">
+                {t("Last updated", "Terakhir diperbarui")} · {formattedCommitDate}
+              </p>
+            )}
 
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-[var(--text-muted)]">
-              {t("Hello, I'm", "Halo, saya")}
-            </p>
+            <div className="mt-1 flex items-center gap-3">
+              <motion.span
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.7, delay: 0.25, ease }}
+                className="h-px w-8 origin-left bg-[var(--accent)]"
+              />
+
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-[var(--text-muted)]">
+                {t("Hello, I'm", "Halo, saya")}
+              </p>
+            </div>
           </motion.div>
 
           {/* Kinetic Display Name */}
