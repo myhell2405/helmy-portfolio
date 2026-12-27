@@ -109,7 +109,7 @@ export default function LanguageThemeControls() {
           onClick={toggleTheme}
           whileTap={{ scale: 0.9, rotate: theme === "dark" ? 18 : -18 }}
           className={`flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--nav-bg)] shadow-lg backdrop-blur-xl transition-colors hover:border-[var(--accent)] ${
-            theme === "dark" ? "text-slate-200" : "text-[#4C1D95]"
+            theme === "dark" ? "text-slate-200" : "text-[var(--accent-light)]"
           }`}
         >
           <motion.span

@@ -134,6 +134,15 @@ export default function VioletSandFluidBg() {
       const isLight = themeRef.current === "light";
       ctx.clearRect(0, 0, width, height);
 
+      if (isLight) {
+        const bgWash = ctx.createLinearGradient(0, 0, 0, height);
+        bgWash.addColorStop(0, "rgba(186, 230, 253, 0.35)");
+        bgWash.addColorStop(0.55, "rgba(125, 211, 252, 0.22)");
+        bgWash.addColorStop(1, "rgba(56, 189, 248, 0.18)");
+        ctx.fillStyle = bgWash;
+        ctx.fillRect(0, 0, width, height);
+      }
+
       const grad = ctx.createRadialGradient(
         width * 0.5,
         height * 0.35,
@@ -144,9 +153,12 @@ export default function VioletSandFluidBg() {
       );
       grad.addColorStop(
         0,
-        isLight ? "rgba(76, 29, 149, 0.09)" : "rgba(76, 29, 149, 0.16)",
+        isLight ? "rgba(56, 189, 248, 0.22)" : "rgba(76, 29, 149, 0.16)",
       );
-      grad.addColorStop(1, "rgba(76, 29, 149, 0)");
+      grad.addColorStop(
+        1,
+        isLight ? "rgba(186, 230, 253, 0)" : "rgba(76, 29, 149, 0)",
+      );
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);
 
@@ -154,7 +166,7 @@ export default function VioletSandFluidBg() {
         ctx.beginPath();
         ctx.arc(g.x, g.y, g.size, 0, Math.PI * 2);
         ctx.fillStyle = isLight
-          ? `rgba(76, 29, 149, ${g.alpha * 0.35})`
+          ? `rgba(14, 165, 233, ${g.alpha * 0.42})`
           : `rgba(139, 92, 246, ${g.alpha * 0.45})`;
         ctx.fill();
       }
@@ -184,12 +196,21 @@ export default function VioletSandFluidBg() {
 
       ctx.clearRect(0, 0, width, height);
 
+      if (isLight) {
+        const bgWash = ctx.createLinearGradient(0, 0, 0, height);
+        bgWash.addColorStop(0, "rgba(186, 230, 253, 0.38)");
+        bgWash.addColorStop(0.55, "rgba(125, 211, 252, 0.24)");
+        bgWash.addColorStop(1, "rgba(56, 189, 248, 0.2)");
+        ctx.fillStyle = bgWash;
+        ctx.fillRect(0, 0, width, height);
+      }
+
       // Decay scroll and pointer momentum
       scrollEnergy *= 0.92;
       pointer.vx *= 0.9;
       pointer.vy *= 0.9;
 
-      // 1. Flowing Violet Liquid Silk / Water Waves
+      // 1. Flowing Liquid Silk / Water Waves
       const waveConfigs = [
         {
           yBase: height * 0.28,
@@ -198,7 +219,7 @@ export default function VioletSandFluidBg() {
           speed: 0.55,
           heightSpan: 170,
           alphaDark: 0.085,
-          alphaLight: 0.065,
+          alphaLight: 0.17,
         },
         {
           yBase: height * 0.56,
@@ -207,7 +228,7 @@ export default function VioletSandFluidBg() {
           speed: -0.42,
           heightSpan: 210,
           alphaDark: 0.075,
-          alphaLight: 0.055,
+          alphaLight: 0.15,
         },
         {
           yBase: height * 0.82,
@@ -216,7 +237,7 @@ export default function VioletSandFluidBg() {
           speed: 0.38,
           heightSpan: 160,
           alphaDark: 0.065,
-          alphaLight: 0.05,
+          alphaLight: 0.13,
         },
       ];
 
@@ -249,9 +270,9 @@ export default function VioletSandFluidBg() {
         );
         const alpha = isLight ? w.alphaLight : w.alphaDark;
         if (isLight) {
-          waveGrad.addColorStop(0, `rgba(76, 29, 149, ${alpha * 1.1})`);
-          waveGrad.addColorStop(0.55, `rgba(51, 65, 85, ${alpha * 0.6})`);
-          waveGrad.addColorStop(1, "rgba(76, 29, 149, 0)");
+          waveGrad.addColorStop(0, `rgba(56, 189, 248, ${alpha * 1.25})`);
+          waveGrad.addColorStop(0.55, `rgba(14, 165, 233, ${alpha * 0.65})`);
+          waveGrad.addColorStop(1, "rgba(186, 230, 253, 0)");
         } else {
           waveGrad.addColorStop(0, `rgba(91, 33, 182, ${alpha * 1.25})`);
           waveGrad.addColorStop(0.55, `rgba(76, 29, 149, ${alpha * 0.55})`);
@@ -276,7 +297,7 @@ export default function VioletSandFluidBg() {
           else ctx.lineTo(x, y);
         }
         ctx.strokeStyle = isLight
-          ? "rgba(76, 29, 149, 0.14)"
+          ? "rgba(14, 165, 233, 0.24)"
           : "rgba(139, 92, 246, 0.16)";
         ctx.lineWidth = 1.1;
         ctx.stroke();
@@ -291,7 +312,7 @@ export default function VioletSandFluidBg() {
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
         ctx.strokeStyle = isLight
-          ? `rgba(76, 29, 149, ${rp.alpha})`
+          ? `rgba(2, 132, 199, ${rp.alpha * 1.15})`
           : `rgba(139, 92, 246, ${rp.alpha})`;
         ctx.lineWidth = 1.25;
         ctx.stroke();
@@ -301,9 +322,9 @@ export default function VioletSandFluidBg() {
         }
       }
 
-      // 3. Kinetic Deep-Violet & Mineral Sand Grains drifting in fluid currents
+      // 3. Kinetic Sand / Water Sparkle Grains drifting in fluid currents
       const darkPalette = ["91, 33, 182", "124, 58, 237", "148, 163, 184"];
-      const lightPalette = ["76, 29, 149", "91, 33, 182", "51, 65, 85"];
+      const lightPalette = ["14, 165, 233", "56, 189, 248", "2, 132, 199"];
       const palette = isLight ? lightPalette : darkPalette;
 
       for (const g of grains) {
@@ -366,9 +387,12 @@ export default function VioletSandFluidBg() {
         );
         aura.addColorStop(
           0,
-          isLight ? "rgba(76, 29, 149, 0.08)" : "rgba(91, 33, 182, 0.14)",
+          isLight ? "rgba(56, 189, 248, 0.15)" : "rgba(91, 33, 182, 0.14)",
         );
-        aura.addColorStop(1, "rgba(76, 29, 149, 0)");
+        aura.addColorStop(
+          1,
+          isLight ? "rgba(56, 189, 248, 0)" : "rgba(76, 29, 149, 0)",
+        );
         ctx.fillStyle = aura;
         ctx.fillRect(pointer.x - 170, pointer.y - 170, 340, 340);
       }
