@@ -8,153 +8,71 @@ export default function LoadingScreen() {
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
+    const duration = shouldReduceMotion ? 150 : 750;
     const timer = window.setTimeout(() => {
       setIsLoading(false);
-    }, 1800);
+    }, duration);
 
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [shouldReduceMotion]);
 
   return (
     <AnimatePresence>
       {isLoading && (
         <motion.div
+          role="status"
           aria-label="Loading portfolio"
           aria-live="polite"
-          initial={{
-            opacity: 1,
-          }}
-          animate={{
-            opacity: 1,
-          }}
-          exit={{
-            opacity: 0,
-          }}
+          onClick={() => setIsLoading(false)}
+          initial={{ opacity: 1 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -10 }}
           transition={{
-            duration: shouldReduceMotion ? 0 : 0.45,
+            duration: shouldReduceMotion ? 0 : 0.35,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="
-            fixed
-            inset-0
-            z-[100]
-            flex
-            items-center
-            justify-center
-            bg-[#07070A]
-            px-6
-          "
+          className="fixed inset-0 z-[100] flex cursor-pointer items-center justify-center bg-[var(--bg)] px-6"
         >
           <div className="flex w-full max-w-xs flex-col items-center">
-            {/* Logo */}
             <motion.div
-              initial={{
-                opacity: 0,
-                y: 8,
-                scale: 0.96,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
+              initial={{ opacity: 0, y: 8, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{
-                duration: shouldReduceMotion ? 0 : 0.7,
+                duration: shouldReduceMotion ? 0 : 0.4,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="
-                font-[family-name:var(--font-space-grotesk)]
-                text-5xl
-                font-semibold
-                tracking-[-0.08em]
-                text-white
-              "
+              className="font-[family-name:var(--font-space-grotesk)] text-5xl font-bold tracking-[-0.08em] text-[var(--text)]"
             >
-              HA<span className="text-[#A78BFA]">.</span>
+              HA<span className="text-[var(--accent-light)]">.</span>
             </motion.div>
 
-            {/* Small label */}
             <motion.p
-              initial={{
-                opacity: 0,
-              }}
-              animate={{
-                opacity: 1,
-              }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               transition={{
-                duration: shouldReduceMotion ? 0 : 0.5,
-                delay: shouldReduceMotion ? 0 : 0.25,
+                duration: shouldReduceMotion ? 0 : 0.3,
+                delay: shouldReduceMotion ? 0 : 0.12,
               }}
-              className="
-                mt-4
-                text-[9px]
-                font-medium
-                uppercase
-                tracking-[0.38em]
-                text-white/35
-              "
+              className="mt-3 font-mono text-[10px] font-medium uppercase tracking-[0.34em] text-[var(--text-dim)]"
             >
-              Helmy Akrim
+              HEL.OS // PORTFOLIO
             </motion.p>
 
-            {/* Loading line */}
-            <div className="mt-12 h-px w-full overflow-hidden bg-white/[0.08]">
+            <div className="mt-8 h-0.5 w-full overflow-hidden rounded-full bg-[var(--border)]">
               <motion.div
-                initial={{
-                  x: "-100%",
-                }}
-                animate={{
-                  x: "0%",
-                }}
+                initial={{ x: "-100%" }}
+                animate={{ x: "0%" }}
                 transition={{
-                  duration: shouldReduceMotion ? 0 : 1.5,
+                  duration: shouldReduceMotion ? 0 : 0.65,
                   ease: [0.65, 0, 0.35, 1],
                 }}
-                className="
-                  h-full
-                  w-full
-                  bg-[#8B5CF6]
-                "
+                className="h-full w-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-light)]"
               />
             </div>
 
-            {/* Bottom information */}
-            <div className="mt-3 flex w-full items-center justify-between">
-              <span
-                className="
-                  text-[8px]
-                  font-medium
-                  uppercase
-                  tracking-[0.25em]
-                  text-white/20
-                "
-              >
-                Portfolio
-              </span>
-
-              <motion.span
-                animate={
-                  shouldReduceMotion
-                    ? undefined
-                    : {
-                        opacity: [0.25, 0.7, 0.25],
-                      }
-                }
-                transition={{
-                  duration: 1.4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="
-                  text-[8px]
-                  font-medium
-                  uppercase
-                  tracking-[0.25em]
-                  text-[#A78BFA]/60
-                "
-              >
-                Loading
-              </motion.span>
+            <div className="mt-2.5 flex w-full items-center justify-between font-mono text-[9px] uppercase tracking-[0.22em] text-[var(--text-dim)]">
+              <span>Next.js 16</span>
+              <span className="text-[var(--accent-light)]">Booting...</span>
             </div>
           </div>
         </motion.div>

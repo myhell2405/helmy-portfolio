@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { PortfolioProvider } from "@/context/PortfolioContext";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -12,11 +13,32 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
-  title: "Helmy Akrim — Business Analyst, System Analyst, Software Developer & Data Analyst",
+  title:
+    "Helmy Akrim — Business Analyst, System Analyst, Software Developer & Data Analyst",
   description:
     "Personal portfolio of Helmy Akrim, S.Kom — Business Analyst, System Analyst, Software Developer, and Data Analyst.",
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var t = localStorage.getItem('portfolio-theme');
+    if (t === 'light' || t === 'dark') {
+      document.documentElement.dataset.theme = t;
+    }
+    var l = localStorage.getItem('portfolio-language');
+    if (l === 'id' || l === 'en') {
+      document.documentElement.lang = l;
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -24,11 +46,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
-        className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
+        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
       >
-        {children}
+        <PortfolioProvider>{children}</PortfolioProvider>
       </body>
     </html>
   );

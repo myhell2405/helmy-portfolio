@@ -5,21 +5,31 @@ import Education from "@/components/Education";
 import Certificates from "@/components/Certificates";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
+import AnalyticsLab from "@/components/AnalyticsLab";
 import LoadingScreen from "@/components/LoadingScreen";
 import LanguageThemeControls from "@/components/LanguageThemeControls";
+import CommandPalette from "@/components/CommandPalette";
+import AchievementToast from "@/components/AchievementToast";
+import VioletSandFluidBg from "@/components/VioletSandFluidBg";
 
 export default function Home() {
   return (
-    <main className="bg-[#070707] text-[#F5F5F5]">
-      <LoadingScreen />
-      <LanguageThemeControls />
-      <Navbar />
-      <Hero />
-      <Skills />
-      <Education />
-      <Certificates />
-      <Projects />
-      <Contact />
-    </main>
+    <>
+      <VioletSandFluidBg />
+      <main className="relative z-10 min-h-screen text-[var(--text)]">
+        <LoadingScreen />
+        <LanguageThemeControls />
+        <CommandPalette />
+        <AchievementToast />
+        <Navbar />
+        <Hero />
+        <Skills />
+        <Education />
+        <Certificates />
+        <Projects />
+        <Contact />
+        <AnalyticsLab />
+      </main>
+    </>
   );
 }
