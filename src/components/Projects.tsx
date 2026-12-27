@@ -51,8 +51,12 @@ const projects: ProjectItem[] = [
     ],
     featured: true,
     githubUrl: "https://github.com/myhell2405/Razen",
-    previewImage: "/images/projects/razen-preview.png",
-    screens: ["/images/projects/razen-preview.png"],
+    previewImage: "/images/projects/razen/razen-01.svg",
+    screens: [
+      "/images/projects/razen/razen-01.svg",
+      "/images/projects/razen/razen-02.svg",
+      "/images/projects/razen/razen-03.svg",
+    ],
   },
   {
     number: "02",
@@ -62,7 +66,13 @@ const projects: ProjectItem[] = [
     client: "SDN 01 Durian Gadang",
     description:
       "A web-based school information system for managing students, teachers, classes, subjects, grades, extracurricular activities, and academic reports.",
-    technologies: ["Laravel", "PHP", "Blade", "SQLite", "Tailwind CSS"],
+    technologies: [
+      "Laravel 12",
+      "PHP 8.2+",
+      "Blade",
+      "SQLite",
+      "Tailwind CSS",
+    ],
     featured: true,
     githubUrl: "https://github.com/myhell2405/siakad",
     previewImage: "/images/projects/siakad/siakad1.png",
@@ -70,9 +80,6 @@ const projects: ProjectItem[] = [
       "/images/projects/siakad/siakad1.png",
       "/images/projects/siakad/siakad2.png",
       "/images/projects/siakad/siakad3.png",
-      "/images/projects/siakad/siakad4.png",
-      "/images/projects/siakad/siakad5.png",
-      "/images/projects/siakad/siakad6.png",
     ],
   },
   {
@@ -82,7 +89,7 @@ const projects: ProjectItem[] = [
     title: "SIM Kemitraan Peternakan Ayam",
     client: "Internal Farm Management",
     description:
-      "An enterprise web-based management system for poultry partnership operations, featuring role-based access control (Owner, Manajer, Operator), farm contracts, harvest weight tiers, and sapronak logistics.",
+      "An enterprise web-based management system for poultry partnership operations, featuring role-based access control (Owner, Manager, Operator), farm contracts, harvest weight tiers, and sapronak logistics.",
     technologies: [
       "Laravel",
       "PHP",
@@ -93,8 +100,12 @@ const projects: ProjectItem[] = [
     ],
     featured: true,
     githubUrl: "https://github.com/myhell2405/japfa",
-    previewImage: "/images/projects/japfa-preview.png",
-    screens: ["/images/projects/japfa-preview.png"],
+    previewImage: "/images/projects/japfa/japfa-01.svg",
+    screens: [
+      "/images/projects/japfa/japfa-01.svg",
+      "/images/projects/japfa/japfa-02.svg",
+      "/images/projects/japfa/japfa-03.svg",
+    ],
   },
   {
     number: "04",
@@ -113,8 +124,12 @@ const projects: ProjectItem[] = [
     ],
     featured: false,
     githubUrl: "https://github.com/myhell2405/HelsTJ",
-    previewImage: "/images/projects/helstj-preview.png",
-    screens: ["/images/projects/helstj-preview.png"],
+    previewImage: "/images/projects/helstj/helstj-01.svg",
+    screens: [
+      "/images/projects/helstj/helstj-01.svg",
+      "/images/projects/helstj/helstj-02.svg",
+      "/images/projects/helstj/helstj-03.svg",
+    ],
   },
   {
     number: "05",
@@ -127,8 +142,12 @@ const projects: ProjectItem[] = [
     technologies: ["Electron", "HTML", "CSS", "JavaScript", "JSON"],
     featured: true,
     githubUrl: "https://github.com/myhell2405/Kwitansi-ARKAS-BOS",
-    previewImage: "/images/projects/kwitansi-preview.png",
-    screens: ["/images/projects/kwitansi-preview.png"],
+    previewImage: "/images/projects/kwitansi/kwitansi-01.svg",
+    screens: [
+      "/images/projects/kwitansi/kwitansi-01.svg",
+      "/images/projects/kwitansi/kwitansi-02.svg",
+      "/images/projects/kwitansi/kwitansi-03.svg",
+    ],
   },
   {
     number: "06",
@@ -137,12 +156,16 @@ const projects: ProjectItem[] = [
     title: "Finova — Financial Analytics",
     client: "Personal Project",
     description:
-      "An analytics project using synthetic customer, transaction, product, and revenue data. Includes data-quality checks, SQL & Python analysis, and dashboard visualization in Looker Studio.",
+      "An analytics project using synthetic customer, transaction, product, and revenue data. Includes data-quality checks and SQL/Python analysis; the repository's Looker Studio dashboard is still a placeholder.",
     technologies: ["Python", "SQL", "Jupyter Notebook", "Pandas", "MySQL"],
     featured: false,
     githubUrl: "https://github.com/myhell2405/finova",
-    previewImage: "/images/projects/finova-preview.png",
-    screens: ["/images/projects/finova-preview.png"],
+    previewImage: "/images/projects/finova/finova-01.png",
+    screens: [
+      "/images/projects/finova/finova-01.png",
+      "/images/projects/finova/finova-02.png",
+      "/images/projects/finova/finova-03.png",
+    ],
   },
   {
     number: "07",
@@ -155,8 +178,12 @@ const projects: ProjectItem[] = [
     technologies: ["Python", "Jupyter Notebook", "Pandas", "Matplotlib"],
     featured: false,
     githubUrl: "https://github.com/myhell2405/gaya_belajar",
-    previewImage: "/images/projects/gaya-belajar-preview.png",
-    screens: ["/images/projects/gaya-belajar-preview.png"],
+    previewImage: "/images/projects/gaya-belajar/gaya-belajar-02.png",
+    screens: [
+      "/images/projects/gaya-belajar/gaya-belajar-02.png",
+      "/images/projects/gaya-belajar/gaya-belajar-03.png",
+      "/images/projects/gaya-belajar/gaya-belajar-01.svg",
+    ],
   },
   {
     number: "08",
@@ -175,8 +202,12 @@ const projects: ProjectItem[] = [
     ],
     featured: false,
     githubUrl: "https://github.com/myhell2405/Penjualan_analisis",
-    previewImage: "/images/projects/penjualan-preview.png",
-    screens: ["/images/projects/penjualan-preview.png"],
+    previewImage: "/images/projects/penjualan/penjualan-01.png",
+    screens: [
+      "/images/projects/penjualan/penjualan-01.png",
+      "/images/projects/penjualan/penjualan-02.png",
+      "/images/projects/penjualan/penjualan-03.png",
+    ],
   },
   {
     number: "09",
@@ -190,8 +221,12 @@ const projects: ProjectItem[] = [
     featured: false,
     githubUrl: "https://github.com/myhell2405/helmy-portfolio",
     liveUrl: "https://helmy-portfolio-kappa.vercel.app",
-    previewImage: "/images/projects/portfolio-preview.png",
-    screens: ["/images/projects/portfolio-preview.png"],
+    previewImage: "/images/projects/portfolio/portfolio-01.svg",
+    screens: [
+      "/images/projects/portfolio/portfolio-01.svg",
+      "/images/projects/portfolio/portfolio-02.svg",
+      "/images/projects/portfolio/portfolio-03.svg",
+    ],
   },
 ];
 
@@ -477,7 +512,11 @@ export default function Projects() {
                   >
                     <Image
                       src={src}
-                      alt={`${selectedProject.title} screenshot ${index + 1}`}
+                      alt={`${selectedProject.title} ${
+                        src.endsWith(".svg")
+                          ? "illustrative artwork"
+                          : "project image"
+                      } ${index + 1}`}
                       width={1440}
                       height={960}
                       className="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
