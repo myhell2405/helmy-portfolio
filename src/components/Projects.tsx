@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   usePortfolio,
@@ -293,6 +293,97 @@ export default function Projects() {
     unlockAchievement("analyst");
   };
 
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const [centeredIndex, setCenteredIndex] = useState(0);
+
+  // Start centered on the middle card so both left and right sides are filled on load
+  useEffect(() => {
+    const el = carouselRef.current;
+    if (!el || filteredProjects.length === 0) return;
+
+    const initialIndex =
+      filteredProjects.length >= 3
+        ? Math.floor((filteredProjects.length - 1) / 2)
+        : 0;
+
+    const frame = window.requestAnimationFrame(() => {
+      const card = cardRefs.current[initialIndex];
+      if (!card) return;
+      const targetLeft =
+        card.offsetLeft - (el.clientWidth - card.clientWidth) / 2;
+      el.scrollTo({ left: targetLeft, behavior: "auto" });
+      setCenteredIndex(initialIndex);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeProjectFilter, filteredProjects.length]);
+
+  useEffect(() => {
+    const el = carouselRef.current;
+    if (!el) return;
+
+    let rafId = 0;
+
+    const updateCentered = () => {
+      const containerRect = el.getBoundingClientRect();
+      const containerCenter = containerRect.left + containerRect.width / 2;
+
+      let closestIdx = 0;
+      let minDist = Infinity;
+
+      cardRefs.current.forEach((card, idx) => {
+        if (!card || idx >= filteredProjects.length) return;
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.left + rect.width / 2;
+        const dist = Math.abs(cardCenter - containerCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
+      });
+
+      setCenteredIndex(closestIdx);
+    };
+
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        updateCentered();
+        rafId = 0;
+      });
+    };
+
+    updateCentered();
+    el.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", updateCentered);
+
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", updateCentered);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [filteredProjects.length, activeProjectFilter]);
+
+  const scrollToCard = (targetIndex: number) => {
+    const clamped = Math.max(0, Math.min(targetIndex, filteredProjects.length - 1));
+    const card = cardRefs.current[clamped];
+    const el = carouselRef.current;
+    if (!card || !el) return;
+
+    const targetLeft =
+      card.offsetLeft - (el.clientWidth - card.clientWidth) / 2;
+    el.scrollTo({
+      left: targetLeft,
+      behavior: shouldReduceMotion ? "auto" : "smooth",
+    });
+    setCenteredIndex(clamped);
+  };
+
+  const scrollCarousel = (direction: "prev" | "next") => {
+    scrollToCard(centeredIndex + (direction === "next" ? 1 : -1));
+  };
+
   return (
     <section
       id="projects"
@@ -326,7 +417,7 @@ export default function Projects() {
           </p>
         </BlurReveal>
 
-        {/* Role Filter Tabs with shared layoutId indicator */}
+        {/* Role Filter Tabs */}
         <div className="mb-8 flex flex-wrap gap-2 md:mb-10">
           {filterCategories.map((cat) => {
             const count =
@@ -372,148 +463,218 @@ export default function Projects() {
           })}
         </div>
 
-        {/* Projects List with smooth AnimatePresence layout reflow */}
-        <motion.div layout className="space-y-4">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => (
-              <motion.article
-                layout={!shouldReduceMotion}
-                key={project.number}
-                initial={
-                  shouldReduceMotion
-                    ? false
-                    : { opacity: 0, y: 20, scale: 0.98, filter: "blur(6px)" }
-                }
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                  scale: 1,
-                  filter: "blur(0px)",
-                }}
-                exit={
-                  shouldReduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, scale: 0.96, filter: "blur(4px)" }
-                }
-                viewport={{ once: true, amount: 0.12 }}
-                whileHover={
-                  shouldReduceMotion ? undefined : { y: -4 }
-                }
-                transition={{
-                  duration: shouldReduceMotion ? 0 : 0.45,
-                  delay: shouldReduceMotion ? 0 : Math.min(index * 0.04, 0.2),
-                  ease: [0.22, 1, 0.36, 1],
-                }}
+        {/* Horizontal Projects Carousel with Side Navigation Arrows */}
+        <div className="relative">
+          {filteredProjects.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => scrollCarousel("prev")}
+                aria-label={t("Previous projects", "Proyek sebelumnya")}
+                className="absolute left-1 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/90 text-[var(--text)] shadow-[0_12px_30px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-all duration-200 hover:scale-110 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white md:left-3 md:h-12 md:w-12"
               >
-              <SpotlightCard className="p-6 sm:p-8">
-                <div className="grid gap-6 lg:grid-cols-[84px_1fr_300px] lg:gap-8">
-                  {/* Number + Featured badge */}
-                  <div className="flex items-center justify-between lg:flex-col lg:items-start lg:justify-start lg:gap-3">
-                    <span className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--text-dim)]">
-                      {project.number}
-                    </span>
-                    {project.featured && (
-                      <span className="rounded-full border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-light)]">
-                        {t("Featured", "Unggulan")}
-                      </span>
-                    )}
-                  </div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollCarousel("next")}
+                aria-label={t("Next projects", "Proyek berikutnya")}
+                className="absolute right-1 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/90 text-[var(--text)] shadow-[0_12px_30px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-all duration-200 hover:scale-110 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white md:right-3 md:h-12 md:w-12"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </>
+          )}
 
-                  {/* Main project information */}
-                  <div>
-                    <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-dim)]">
+          {/* Horizontal Projects Carousel (center card pops forward smoothly) */}
+          <div
+            ref={carouselRef}
+            className="flex snap-x snap-mandatory gap-6 overflow-x-auto px-[8vw] py-8 scroll-smooth sm:px-[calc(50%-187px)] lg:px-[calc(50%-200px)]"
+          >
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, index) => {
+              const isCentered = index === centeredIndex;
+              return (
+                <motion.article
+                  ref={(node) => {
+                    cardRefs.current[index] = node;
+                  }}
+                  layout={!shouldReduceMotion}
+                  key={project.number}
+                  onClick={() => {
+                    if (!isCentered) scrollToCard(index);
+                  }}
+                  initial={
+                    shouldReduceMotion
+                      ? false
+                      : { opacity: 0, x: 30, scale: 0.94, filter: "blur(6px)" }
+                  }
+                  whileInView={{
+                    opacity: 1,
+                    x: 0,
+                    scale: 1,
+                    filter: "blur(0px)",
+                  }}
+                  exit={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 0.9, filter: "blur(4px)" }
+                  }
+                  viewport={{ once: false, amount: 0.1 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.45,
+                    delay: shouldReduceMotion ? 0 : Math.min(index * 0.04, 0.2),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={`relative w-[84vw] shrink-0 snap-center first:ml-auto last:mr-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[375px] lg:w-[400px] ${
+                    isCentered
+                      ? "z-20 -translate-y-2 scale-[1.06] opacity-100"
+                      : "z-10 translate-y-2 scale-[0.9] cursor-pointer opacity-60 hover:opacity-85"
+                  }`}
+                >
+                  <SpotlightCard
+                    className={`flex h-full flex-col overflow-hidden p-4 transition-all duration-500 ${
+                      isCentered
+                        ? "border-[var(--accent-light)]/55 shadow-[0_26px_65px_rgba(76,29,149,0.28)]"
+                        : "shadow-none"
+                    }`}
+                  >
+                  {/* Top full-width rounded preview image with zoom + shimmer + floating arrow */}
+                  {project.previewImage && (
+                    <button
+                      type="button"
+                      onClick={() => openProjectModal(project)}
+                      aria-label={`Preview ${project.title}`}
+                      className="group/img relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] text-left"
+                    >
+                      <Image
+                        src={project.previewImage}
+                        alt={`${project.title} preview`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.08]"
+                      />
+                      {/* Dark hover veil */}
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-40 transition-opacity duration-300 group-hover/img:opacity-90" />
+                      {/* Shimmer sweep */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-out group-hover/img:translate-x-full"
+                      />
+                      {/* Top-left number & Featured badge */}
+                      <div className="absolute left-3 top-3 flex items-center gap-2">
+                        <span className="rounded-full border border-white/15 bg-black/55 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-white backdrop-blur-md">
+                          {project.number}
+                        </span>
+                        {project.featured && (
+                          <span className="rounded-full border border-[var(--accent-light)]/40 bg-[var(--accent)]/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                            {t("Featured", "Unggulan")}
+                          </span>
+                        )}
+                      </div>
+                      {/* Rotating corner arrow button (Bianca signature) */}
+                      <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/60 text-sm text-white backdrop-blur-md transition-all duration-300 group-hover/img:rotate-45 group-hover/img:border-[var(--accent-light)] group-hover/img:bg-[var(--accent)]">
+                        ↗
+                      </span>
+                    </button>
+                  )}
+
+                  {/* Card body */}
+                  <div className="flex flex-1 flex-col px-1.5 pt-4">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-dim)]">
                       {t(project.typeEn, project.typeId)}
                     </p>
 
-                    <h3 className="font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold leading-tight tracking-[-0.03em] text-[var(--text)] md:text-4xl">
+                    <h3 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-xl font-semibold leading-snug tracking-[-0.02em] text-[var(--text)] transition-colors duration-300 group-hover/spotlight:text-[var(--accent-light)]">
                       {project.title}
                     </h3>
 
-                    <p className="mt-1.5 text-sm font-medium text-[var(--accent-light)]">
+                    <p className="mt-1 text-xs font-medium text-[var(--accent-light)]">
                       {project.client}
                     </p>
 
-                    <p className="mt-3.5 max-w-2xl text-sm leading-7 text-[var(--text-muted)] md:text-base">
+                    <p className="mt-2.5 line-clamp-3 text-sm leading-6 text-[var(--text-muted)]">
                       {t(project.descriptionEn, project.descriptionId)}
                     </p>
 
-                    {/* Technologies */}
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {project.technologies.map((technology) => (
+                    {/* Tech chips */}
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {project.technologies.slice(0, 4).map((technology) => (
                         <span
                           key={technology}
-                          className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 font-mono text-[11px] text-[var(--text-muted)]"
+                          className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 font-mono text-[10px] text-[var(--text-muted)]"
                         >
                           {technology}
                         </span>
                       ))}
-                    </div>
-                  </div>
-
-                  {/* Action — preview thumbnail + buttons */}
-                  <div className="flex flex-col justify-between gap-4 lg:items-end">
-                    {project.previewImage && (
-                      <button
-                        type="button"
-                        onClick={() => openProjectModal(project)}
-                        aria-label={`Preview ${project.title}`}
-                        className="group/img relative aspect-video w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] text-left lg:max-w-[300px]"
-                      >
-                        <Image
-                          src={project.previewImage}
-                          alt={`${project.title} preview`}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 300px"
-                          className="object-cover transition-transform duration-500 group-hover/img:scale-[1.04]"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover/img:opacity-100" />
-                        <span className="absolute bottom-2.5 right-2.5 rounded-full border border-white/15 bg-black/60 px-2.5 py-1 font-mono text-[10px] text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover/img:opacity-100">
-                          {t("Inspect", "Periksa")} ↗
+                      {project.technologies.length > 4 && (
+                        <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 font-mono text-[10px] text-[var(--text-dim)]">
+                          +{project.technologies.length - 4}
                         </span>
-                      </button>
-                    )}
+                      )}
+                    </div>
 
-                    <div className="flex flex-wrap items-center gap-2.5 lg:justify-end">
+                    {/* Footer actions pinned to bottom */}
+                    <div className="mt-auto pt-5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-4">
                       <button
                         type="button"
                         onClick={() => openProjectModal(project)}
-                        className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white transition-transform hover:scale-[1.03]"
+                        className="group/btn inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white transition-all duration-200 hover:scale-[1.03]"
                       >
                         {t("Case Study", "Studi Kasus")}
-                        <span aria-hidden="true">→</span>
+                        <span
+                          aria-hidden="true"
+                          className="transition-transform duration-200 group-hover/btn:translate-x-1"
+                        >
+                          →
+                        </span>
                       </button>
 
-                      {project.liveUrl && (
+                      <div className="flex items-center gap-1.5">
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`Open ${project.title} live site`}
+                            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--surface-2)] px-3 py-1.5 text-[11px] font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-light)]"
+                          >
+                            {t("Live", "Situs")}
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
+
                         <a
-                          href={project.liveUrl}
+                          href={project.githubUrl}
                           target="_blank"
                           rel="noreferrer"
-                          aria-label={`Open ${project.title} live site`}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-2)] px-3.5 py-2 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-light)]"
+                          aria-label={`View ${project.title} on GitHub`}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-2)] px-3 py-1.5 text-[11px] font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-light)]"
                         >
-                          {t("Live", "Situs")}
-                          <span aria-hidden="true">↗</span>
+                          <GithubIcon />
+                          GitHub
                         </a>
-                      )}
-
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`View ${project.title} on GitHub`}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-2)] px-3.5 py-2 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-light)]"
-                      >
-                        <GithubIcon />
-                        GitHub
-                      </a>
+                      </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </SpotlightCard>
-            </motion.article>
-            ))}
+                </SpotlightCard>
+                </motion.article>
+              );
+            })}
           </AnimatePresence>
-        </motion.div>
+          </div>
+        </div>
+
+        {/* Horizontal swipe hint */}
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-dim)]">
+          ← {t("Swipe or use arrows to browse projects", "Geser atau gunakan panah untuk melihat proyek")} →
+        </p>
 
         {/* Footer Note */}
         <div className="mt-12 flex flex-col items-start justify-between gap-6 border-t border-[var(--border)] pt-8 md:flex-row md:items-center">

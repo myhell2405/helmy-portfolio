@@ -4,46 +4,10 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ACHIEVEMENTS, usePortfolio, type AchievementId } from "@/context/PortfolioContext";
 
-function SunIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className="h-4 w-4"
-    >
-      <circle cx="12" cy="12" r="3.5" />
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="h-4 w-4"
-    >
-      <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.7 6.7 0 0 0 21 12.8Z" />
-    </svg>
-  );
-}
-
-export default function LanguageThemeControls() {
+export default function LanguageControls() {
   const {
     language,
     toggleLanguage,
-    theme,
-    toggleTheme,
     t,
     setIsCommandOpen,
     unlockAchievement,
@@ -55,7 +19,6 @@ export default function LanguageThemeControls() {
   const [isQuestsOpen, setIsQuestsOpen] = useState(false);
 
   const nextLanguage = language === "en" ? "id" : "en";
-  const nextTheme = theme === "dark" ? "light" : "dark";
   const achievementKeys = Object.keys(ACHIEVEMENTS) as AchievementId[];
 
   return (
@@ -102,25 +65,6 @@ export default function LanguageThemeControls() {
           {language.toUpperCase()}
         </motion.button>
 
-        {/* Theme Toggle */}
-        <motion.button
-          type="button"
-          aria-label={`Switch to ${nextTheme} theme`}
-          onClick={toggleTheme}
-          whileTap={{ scale: 0.9, rotate: theme === "dark" ? 18 : -18 }}
-          className={`flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--nav-bg)] shadow-lg backdrop-blur-xl transition-colors hover:border-[var(--accent)] ${
-            theme === "dark" ? "text-slate-200" : "text-[var(--accent-light)]"
-          }`}
-        >
-          <motion.span
-            key={theme}
-            initial={{ opacity: 0, rotate: -35, scale: 0.7 }}
-            animate={{ opacity: 1, rotate: 0, scale: 1 }}
-            transition={{ duration: 0.22 }}
-          >
-            {theme === "dark" ? <MoonIcon /> : <SunIcon />}
-          </motion.span>
-        </motion.button>
       </div>
 
       {/* Quests Popover */}

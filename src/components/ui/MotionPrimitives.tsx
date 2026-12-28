@@ -15,28 +15,41 @@ interface BlurRevealProps {
   delay?: number;
   className?: string;
   y?: number;
+  origin?: "bottom" | "top" | "left" | "right";
+  distance?: number;
 }
 
 /**
- * Modern Apple/Linear-style blur + upward glide entrance.
+ * ScrollReveal-inspired directional blur + glide entrance.
  */
 export function BlurReveal({
   children,
   delay = 0,
   className = "",
-  y = 22,
+  y = 24,
+  origin = "bottom",
+  distance,
 }: BlurRevealProps) {
   const shouldReduceMotion = useReducedMotion();
+  const d = distance ?? y;
+  const offset =
+    origin === "top"
+      ? { x: 0, y: -d }
+      : origin === "left"
+        ? { x: -d, y: 0 }
+        : origin === "right"
+          ? { x: d, y: 0 }
+          : { x: 0, y: d };
 
   return (
     <motion.div
       initial={
         shouldReduceMotion
           ? false
-          : { opacity: 0, y, filter: "blur(8px)" }
+          : { opacity: 0, x: offset.x, y: offset.y, filter: "blur(8px)" }
       }
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.16 }}
+      whileInView={{ opacity: 1, x: 0, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: false, amount: 0.14 }}
       transition={{
         duration: shouldReduceMotion ? 0 : 0.65,
         delay: shouldReduceMotion ? 0 : delay,
@@ -76,6 +89,50 @@ export function ParallaxFrame({
   return (
     <div ref={ref} className={className}>
       <motion.div style={shouldReduceMotion ? undefined : { y }}>
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+interface SectionTransitionProps {
+  children: ReactNode;
+  className?: string;
+}
+
+/**
+ * Scroll-linked section enter & exit transition (smooth fade + glide + subtle scale).
+ */
+export function SectionTransition({
+  children,
+  className = "",
+}: SectionTransitionProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  const opacity = useTransform(
+    scrollYProgress,
+    [0, 0.16, 0.84, 1],
+    [0.25, 1, 1, 0.25],
+  );
+  const scale = useTransform(
+    scrollYProgress,
+    [0, 0.16, 0.84, 1],
+    [0.965, 1, 1, 0.965],
+  );
+  const y = useTransform(scrollYProgress, [0, 0.16, 0.84, 1], [34, 0, 0, -34]);
+
+  return (
+    <div ref={ref} className={className}>
+      <motion.div
+        style={shouldReduceMotion ? undefined : { opacity, scale, y }}
+        className="will-change-transform"
+      >
         {children}
       </motion.div>
     </div>

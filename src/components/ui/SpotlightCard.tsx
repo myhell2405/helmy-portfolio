@@ -34,14 +34,19 @@ export default function SpotlightCard({
     <div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`group/spotlight relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] backdrop-blur-md transition-colors duration-300 hover:border-[var(--border-strong)] ${className}`}
+      className={`group/spotlight relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[var(--accent-light)]/50 hover:shadow-[0_22px_50px_rgba(0,0,0,0.38)] ${className}`}
     >
+      {/* Subtle top-edge accent shine on hover (Bianca card style) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px scale-x-0 bg-gradient-to-r from-transparent via-[var(--accent-light)] to-transparent transition-transform duration-500 ease-out group-hover/spotlight:scale-x-100"
+      />
       <motion.div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/spotlight:opacity-100"
         style={{ background }}
       />
-      <div className="relative z-10">{children}</div>
+      <div className="relative z-10 h-full">{children}</div>
     </div>
   );
 }

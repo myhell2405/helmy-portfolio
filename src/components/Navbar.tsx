@@ -80,7 +80,7 @@ function DockIcon({ name }: { name: IconName }) {
 }
 
 export default function Navbar() {
-  const { t, isCvOpen, setIsCvOpen, unlockAchievement } = usePortfolio();
+  const { t, isCvOpen, setIsCvOpen } = usePortfolio();
   const [activeItem, setActiveItem] = useState("#home");
 
   const { scrollYProgress } = useScroll();
@@ -97,7 +97,6 @@ export default function Navbar() {
     { label: t("Certificates", "Sertifikat"), href: "#certificates", icon: "badge" },
     { label: t("Projects", "Proyek"), href: "#projects", icon: "folder" },
     { label: t("Contact", "Kontak"), href: "#contact", icon: "mail" },
-    { label: t("Analytics", "Analitik"), href: "#analytics", icon: "chart" },
   ];
 
   useEffect(() => {
@@ -177,11 +176,6 @@ export default function Navbar() {
     };
   }, []);
 
-  const openCvModal = () => {
-    unlockAchievement("connector");
-    setIsCvOpen(true);
-  };
-
   return (
     <>
       {/* Global top scroll progress hairline */}
@@ -228,15 +222,6 @@ export default function Navbar() {
               </a>
             );
           })}
-
-          <button
-            type="button"
-            aria-label={t("Open CV", "Buka CV")}
-            onClick={openCvModal}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-soft)] text-[var(--accent-light)] transition-colors hover:bg-[var(--accent)] hover:text-white"
-          >
-            <DockIcon name="file" />
-          </button>
         </div>
 
         {/* DESKTOP FLOATING PILL */}
@@ -266,14 +251,6 @@ export default function Navbar() {
               </a>
             );
           })}
-
-          <button
-            type="button"
-            onClick={openCvModal}
-            className="ml-1 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white shadow-[0_0_18px_var(--accent-glow)] transition-transform hover:scale-[1.03] active:scale-95"
-          >
-            CV
-          </button>
         </div>
       </motion.nav>
 

@@ -46,7 +46,7 @@ export default function Certificates() {
       className="relative overflow-hidden px-6 py-12 md:py-24"
     >
       <div className="relative mx-auto max-w-7xl">
-        <BlurReveal className="mb-8 grid gap-5 md:mb-12 lg:grid-cols-[1fr_0.65fr] lg:items-end">
+        <BlurReveal origin="left" className="mb-8 grid gap-5 md:mb-12 lg:grid-cols-[1fr_0.65fr] lg:items-end">
           <div>
             <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-10 bg-[var(--accent)]" />
@@ -73,27 +73,10 @@ export default function Certificates() {
         </BlurReveal>
 
         <ParallaxFrame offset={14}>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {certificates.map((certificate, index) => (
-              <motion.div
-                key={certificate.src}
-                initial={
-                  shouldReduceMotion
-                    ? false
-                    : { opacity: 0, y: 24, filter: "blur(8px)" }
-                }
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                viewport={{ once: true, amount: 0.2 }}
-                whileHover={
-                  shouldReduceMotion ? undefined : { y: -7, scale: 1.015 }
-                }
-                transition={{
-                  duration: shouldReduceMotion ? 0 : 0.5,
-                  delay: shouldReduceMotion ? 0 : index * 0.09,
-                  ease,
-                }}
-              >
-                <SpotlightCard className="p-3">
+          {shouldReduceMotion ? (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {certificates.map((certificate) => (
+                <SpotlightCard key={certificate.src} className="p-3">
                   <button
                     type="button"
                     aria-label={`View ${certificate.label}`}
@@ -109,20 +92,11 @@ export default function Certificates() {
                         alt={certificate.label}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                        className="object-cover"
                       />
-                      {/* Shimmer sweep on hover */}
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-                      />
-                      <span className="absolute right-3 top-3 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur-md">
-                        ↗
-                      </span>
                     </span>
-
                     <div className="mt-3 flex items-center justify-between gap-2 px-1 pb-1">
-                      <span className="text-sm font-semibold text-[var(--text)] transition-colors group-hover:text-[var(--accent-light)]">
+                      <span className="text-sm font-semibold text-[var(--text)]">
                         {certificate.label}
                       </span>
                       <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
@@ -131,9 +105,65 @@ export default function Certificates() {
                     </div>
                   </button>
                 </SpotlightCard>
-              </motion.div>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div className="marquee-wrapper relative overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]">
+              <div className="animate-marquee gap-5 pr-5">
+                {[0, 1].map((dup) => (
+                  <div key={dup} className="flex shrink-0 gap-5">
+                    {certificates.map((certificate) => (
+                      <motion.div
+                        key={`${dup}-${certificate.src}`}
+                        whileHover={{ y: -7, scale: 1.02 }}
+                        transition={{ duration: 0.35, ease }}
+                        className="w-[78vw] shrink-0 sm:w-[340px] lg:w-[380px]"
+                      >
+                        <SpotlightCard className="p-3">
+                          <button
+                            type="button"
+                            aria-label={`View ${certificate.label}`}
+                            onClick={() => {
+                              unlockAchievement("analyst");
+                              setSelectedCertificate(certificate);
+                            }}
+                            className="group block w-full text-left focus-visible:outline-none"
+                          >
+                            <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]">
+                              <Image
+                                src={certificate.src}
+                                alt={certificate.label}
+                                fill
+                                sizes="(max-width: 640px) 78vw, 380px"
+                                className="object-cover transition-transform duration-500 group-hover:scale-[1.06]"
+                              />
+                              {/* Shimmer sweep on hover */}
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/18 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                              />
+                              <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/55 font-mono text-[11px] text-white backdrop-blur-md transition-all duration-300 group-hover:rotate-45 group-hover:border-[var(--accent-light)] group-hover:bg-[var(--accent)]">
+                                ↗
+                              </span>
+                            </span>
+
+                            <div className="mt-3 flex items-center justify-between gap-2 px-1 pb-1">
+                              <span className="text-sm font-semibold text-[var(--text)] transition-colors group-hover:text-[var(--accent-light)]">
+                                {certificate.label}
+                              </span>
+                              <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+                                {t(certificate.tagEn, certificate.tagId)}
+                              </span>
+                            </div>
+                          </button>
+                        </SpotlightCard>
+                      </motion.div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </ParallaxFrame>
 
         <BlurReveal delay={0.1} className="mt-10 flex flex-col gap-4 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-14">

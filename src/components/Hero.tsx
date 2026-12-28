@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -26,6 +27,25 @@ export default function Hero() {
   const { t, setIsCvOpen, unlockAchievement } = usePortfolio();
   const shouldReduceMotion = useReducedMotion();
   const heroRef = useRef<HTMLElement | null>(null);
+  const [photoState, setPhotoState] = useState<"pinned" | "falling" | "gone">("pinned");
+
+  const handleUnpinPhoto = () => {
+    if (photoState !== "pinned") return;
+    if (shouldReduceMotion) {
+      setPhotoState("gone");
+      return;
+    }
+    setPhotoState("falling");
+    window.setTimeout(() => {
+      setPhotoState("gone");
+    }, 680);
+  };
+
+  const handlePickupPhoto = () => {
+    setPhotoState("pinned");
+  };
+
+  const isCentered = photoState === "gone";
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -81,10 +101,17 @@ export default function Hero() {
 
       <motion.div
         style={shouldReduceMotion ? undefined : { opacity: heroOpacity }}
-        className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1fr_420px] lg:gap-16"
+        className={`relative mx-auto grid w-full max-w-7xl items-center gap-12 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isCentered ? "lg:grid-cols-1" : "lg:grid-cols-[1fr_420px] lg:gap-16"
+        }`}
       >
-        {/* Left Content with scroll parallax */}
-        <motion.div style={shouldReduceMotion ? undefined : { y: leftY }}>
+        {/* Left Content with scroll parallax (smoothly centers when photo is dropped) */}
+        <motion.div
+          layout={!shouldReduceMotion}
+          transition={{ layout: { type: "spring", stiffness: 180, damping: 26 } }}
+          style={shouldReduceMotion ? undefined : { y: leftY }}
+          className={isCentered ? "mx-auto flex max-w-3xl flex-col items-center text-center" : ""}
+        >
           {/* Status + Eyebrow */}
           <motion.div
             initial={
@@ -94,7 +121,7 @@ export default function Hero() {
             }
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.65, delay: 0.1, ease }}
-            className="mb-7 flex flex-col items-start gap-3"
+            className={`mb-7 flex flex-col gap-3 ${isCentered ? "items-center" : "items-start"}`}
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 font-mono text-[11px] text-[var(--text-muted)] backdrop-blur-md">
               <span className="relative flex h-2 w-2">
@@ -134,7 +161,7 @@ export default function Hero() {
                 transition: { staggerChildren: 0.1, delayChildren: 0.18 },
               },
             }}
-            className="font-[family-name:var(--font-space-grotesk)] text-[clamp(3.3rem,10.5vw,8.25rem)] font-bold leading-[0.86] tracking-[-0.06em] text-[var(--text)]"
+            className="whitespace-nowrap bg-gradient-to-r from-[#f8fafc] via-[#f2edff] to-[#c4b5fd] bg-clip-text font-[family-name:var(--font-space-grotesk)] text-[clamp(2rem,6.2vw,6rem)] font-bold leading-[0.95] tracking-[-0.065em] text-transparent"
           >
             <motion.span
               variants={{
@@ -148,7 +175,7 @@ export default function Hero() {
                   transition: { duration: 0.75, ease },
                 },
               }}
-              className="block"
+              className="inline-block"
             >
               HELMY
             </motion.span>
@@ -164,50 +191,92 @@ export default function Hero() {
                   transition: { duration: 0.75, ease },
                 },
               }}
-              className="block"
+              className="inline-block"
             >
-              AKRIM
+              {" "}AKRIM
               <span className="bg-gradient-to-tr from-[#4C1D95] via-[#6D28D9] to-[#0EA5E9] bg-clip-text text-transparent">
                 .
               </span>
             </motion.span>
           </motion.h1>
 
-          {/* Mobile Profile Card */}
-          <motion.div
-            initial={
-              shouldReduceMotion
-                ? false
-                : { opacity: 0, y: 28, scale: 0.96, filter: "blur(8px)" }
-            }
-            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-            transition={{ duration: 0.75, delay: 0.35, ease }}
-            className="relative mt-9 w-full sm:mt-11 lg:hidden"
-          >
-            <div
-              aria-hidden="true"
-              className="absolute -inset-4 rounded-[2rem] bg-[var(--accent)]/14 blur-3xl"
-            />
-            <div className="group relative mx-auto aspect-[4/5] w-full max-w-[330px] overflow-hidden rounded-[2rem] border border-[var(--border-strong)] bg-[var(--surface)]">
-              <Image
-                src="/images/profile.jpg"
-                alt="Helmy Akrim"
-                fill
-                priority
-                sizes="(max-width: 640px) 85vw, 330px"
-                className="object-cover object-[50%_32%] transition-transform duration-700 group-hover:scale-[1.03]"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl border border-white/15 bg-black/50 px-4 py-2.5 text-xs text-white backdrop-blur-md">
-                <span className="font-mono font-semibold tracking-wider">
-                  HELMY AKRIM, S.Kom
-                </span>
-                <span className="font-mono text-[10px] text-[#A5B4FC]">
-                  IS · 3.63
-                </span>
-              </div>
-            </div>
-          </motion.div>
+          {/* Mobile Pinned Photocard (click pushpin to drop!) */}
+          <AnimatePresence>
+            {photoState !== "gone" && (
+              <motion.div
+                initial={
+                  shouldReduceMotion
+                    ? false
+                    : { opacity: 0, y: 28, scale: 0.96, filter: "blur(8px)" }
+                }
+                animate={
+                  photoState === "falling"
+                    ? {
+                        y: 520,
+                        x: 24,
+                        rotate: 26,
+                        opacity: 0,
+                        scale: 0.88,
+                      }
+                    : { opacity: 1, y: 0, x: 0, rotate: 0, scale: 1, filter: "blur(0px)" }
+                }
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={
+                  photoState === "falling"
+                    ? { duration: 0.65, ease: [0.55, 0.055, 0.675, 0.19] }
+                    : { duration: 0.65, ease }
+                }
+                className="relative mt-11 w-full sm:mt-13 lg:hidden"
+              >
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-4 rounded-[2rem] bg-[var(--accent)]/14 blur-3xl"
+                />
+                <div className="group relative mx-auto w-full max-w-[325px] origin-top rotate-[2deg] rounded-2xl border border-white/15 bg-gradient-to-b from-[#171926]/92 via-[#0f111a]/88 to-[#07080e]/94 p-3 pb-4 shadow-[0_28px_70px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-transform duration-500 ease-out hover:rotate-0">
+                  {/* Clickable Pushpin / Nail */}
+                  <motion.button
+                    type="button"
+                    onClick={handleUnpinPhoto}
+                    whileHover={{ scale: 1.18, rotate: -10 }}
+                    whileTap={{ scale: 0.85 }}
+                    aria-label={t("Unpin and drop photo", "Lepas paku foto")}
+                    title={t("Click to unpin photo", "Klik paku untuk menjatuhkan foto")}
+                    className="absolute -top-3 left-1/2 z-30 -translate-x-1/2 cursor-pointer focus-visible:outline-none"
+                  >
+                    <span className="pointer-events-none absolute left-1/2 top-4 h-3.5 w-6 -translate-x-1/2 rounded-full bg-black/55 blur-[3px]" />
+                    <span className="relative flex h-6 w-6 items-center justify-center rounded-full border border-white/30 bg-[radial-gradient(circle_at_35%_30%,#e2e8f0_0%,#94a3b8_38%,#334155_80%,#0f172a_100%)] shadow-[0_4px_10px_rgba(0,0,0,0.65)] transition-shadow hover:shadow-[0_0_14px_rgba(139,92,246,0.75)]">
+                      <span className="h-2 w-2 rounded-full bg-white/55 blur-[0.5px]" />
+                    </span>
+                  </motion.button>
+
+                  {/* Photo frame with soft edge-blend gradients on all 4 sides */}
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#05060b]">
+                    <Image
+                      src="/images/profile.jpg"
+                      alt="Helmy Akrim"
+                      fill
+                      priority
+                      sizes="(max-width: 640px) 85vw, 325px"
+                      className="object-cover object-[50%_32%] transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07080e]/90 via-transparent to-[#07080e]/45" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07080e]/55 via-transparent to-[#07080e]/55" />
+                    <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_48px_16px_rgba(7,8,14,0.65)]" />
+                  </div>
+
+                  {/* Photocard bottom caption strip */}
+                  <div className="mt-3 flex items-center justify-between px-1.5 text-white">
+                    <span className="font-mono text-xs font-semibold tracking-wider">
+                      HELMY AKRIM, S.Kom
+                    </span>
+                    <span className="rounded-md border border-[#8B5CF6]/40 bg-[#4C1D95]/45 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#E2E8F0]">
+                      IS · 3.63
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* Positioning + Live Typing Role Switcher */}
           <motion.div
@@ -220,7 +289,7 @@ export default function Hero() {
             transition={{ duration: 0.65, delay: 0.45, ease }}
             className="mt-9 max-w-3xl md:mt-11"
           >
-            <div className="flex flex-wrap items-center gap-2 font-[family-name:var(--font-space-grotesk)] text-xl font-semibold leading-tight text-[var(--text)] md:text-3xl">
+            <div className={`flex flex-wrap items-center gap-2 font-[family-name:var(--font-space-grotesk)] text-xl font-semibold leading-tight text-[var(--text)] md:text-3xl ${isCentered ? "justify-center" : ""}`}>
               <span className="text-[var(--text-muted)]">
                 {t("Specialized as", "Spesialisasi")}
               </span>
@@ -234,7 +303,7 @@ export default function Hero() {
               </span>
             </div>
 
-            <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--text-muted)] md:text-lg">
+            <p className={`mt-4 max-w-2xl text-base leading-7 text-[var(--text-muted)] md:text-lg ${isCentered ? "mx-auto" : ""}`}>
               {t(
                 "I analyze business processes, design scalable systems, build robust software, and uncover actionable insights from data.",
                 "Saya menganalisis proses bisnis, merancang sistem terukur, membangun perangkat lunak handal, dan menggali insight bermanfaat dari data.",
@@ -252,7 +321,7 @@ export default function Hero() {
                 transition: { staggerChildren: 0.06, delayChildren: 0.55 },
               },
             }}
-            className="mt-6 flex flex-wrap gap-2"
+            className={`mt-6 flex flex-wrap gap-2 ${isCentered ? "justify-center" : ""}`}
           >
             {roles.map((role) => (
               <motion.span
@@ -282,7 +351,7 @@ export default function Hero() {
             }
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.65, ease }}
-            className="mt-8 flex flex-wrap items-center gap-3 md:mt-10"
+            className={`mt-8 flex flex-wrap items-center gap-3 md:mt-10 ${isCentered ? "justify-center" : ""}`}
           >
             <motion.a
               href="#projects"
@@ -322,69 +391,156 @@ export default function Hero() {
               {t("Preview CV", "Lihat CV")}
               <span aria-hidden="true">↗</span>
             </motion.button>
+
+            <AnimatePresence>
+              {photoState === "gone" && (
+                <motion.button
+                  key="pickup-photo"
+                  type="button"
+                  onClick={handlePickupPhoto}
+                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.85, x: -10 }}
+                  animate={{ opacity: 1, scale: 1, x: 0 }}
+                  exit={{ opacity: 0, scale: 0.85, x: -10 }}
+                  whileHover={{ y: -3, scale: 1.03 }}
+                  whileTap={{ scale: 0.96 }}
+                  transition={{ type: "spring", stiffness: 360, damping: 24 }}
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-400/50 bg-emerald-500/15 px-5 py-3.5 text-sm font-semibold text-emerald-300 backdrop-blur-md transition-colors hover:bg-emerald-500/25 hover:text-white"
+                >
+                  <span aria-hidden="true">📌</span>
+                  {t("Pick up Photo", "Pungut Foto")}
+                </motion.button>
+              )}
+            </AnimatePresence>
           </motion.div>
         </motion.div>
 
-        {/* Desktop 3D Tilt Profile Card with opposing scroll parallax */}
-        <motion.div
-          initial={
-            shouldReduceMotion
-              ? false
-              : { opacity: 0, x: 36, scale: 0.94, filter: "blur(8px)" }
-          }
-          animate={{ opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }}
-          transition={{ duration: 0.85, delay: 0.3, ease }}
-          style={{
-            perspective: 1000,
-            ...(shouldReduceMotion ? {} : { y: portraitY }),
-          }}
-          className="relative mx-auto hidden w-full max-w-[410px] lg:mx-0 lg:block"
-        >
-          <div
-            aria-hidden="true"
-            className="absolute -inset-6 rounded-[2.2rem] bg-[var(--accent)]/16 blur-3xl"
-          />
+        {/* Desktop Pinned 3D Tilt Photocard (click pushpin to drop & center hero!) */}
+        <AnimatePresence>
+          {photoState !== "gone" && (
+            <motion.div
+              key="desktop-photocard"
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { opacity: 0, x: 36, y: -40, scale: 0.92, filter: "blur(8px)" }
+              }
+              animate={
+                photoState === "falling"
+                  ? {
+                      y: 680,
+                      x: 60,
+                      rotate: 30,
+                      opacity: 0,
+                      scale: 0.86,
+                    }
+                  : { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1, filter: "blur(0px)" }
+              }
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={
+                photoState === "falling"
+                  ? { duration: 0.66, ease: [0.55, 0.055, 0.675, 0.19] }
+                  : { duration: 0.65, ease }
+              }
+              style={{
+                perspective: 1100,
+                ...(shouldReduceMotion || photoState === "falling" ? {} : { y: portraitY }),
+              }}
+              className="relative mx-auto hidden w-full max-w-[405px] lg:mx-0 lg:block"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute -inset-8 rounded-[2.6rem] bg-[var(--accent)]/16 blur-3xl"
+              />
 
-          <motion.div
-            onMouseMove={handleCardMove}
-            onMouseLeave={handleCardLeave}
-            style={{ rotateX, rotateY }}
-            className="group relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-[var(--border-strong)] bg-[var(--surface)] shadow-[0_30px_80px_rgba(0,0,0,0.45)]"
-          >
-            <Image
-              src="/images/profile.jpg"
-              alt="Helmy Akrim"
-              fill
-              priority
-              sizes="410px"
-              className="object-cover object-[50%_35%] transition-transform duration-700 group-hover:scale-[1.03]"
-            />
+              <motion.div
+                onMouseMove={handleCardMove}
+                onMouseLeave={handleCardLeave}
+                style={{ rotateX, rotateY }}
+                className="animate-float-slow group relative origin-top rotate-[2.2deg] rounded-[1.35rem] border border-white/15 bg-gradient-to-b from-[#171926]/92 via-[#0f111a]/88 to-[#07080e]/94 p-3.5 pb-5 shadow-[0_34px_85px_rgba(0,0,0,0.58)] backdrop-blur-xl transition-transform duration-500 ease-out hover:rotate-0"
+              >
+                {/* Clickable Metallic Pushpin / Nail */}
+                <motion.button
+                  type="button"
+                  onClick={handleUnpinPhoto}
+                  whileHover={{ scale: 1.2, rotate: -12 }}
+                  whileTap={{ scale: 0.82 }}
+                  aria-label={t("Unpin and drop photo", "Lepas paku foto")}
+                  title={t("Click to unpin photo", "Klik paku untuk menjatuhkan foto")}
+                  className="absolute -top-3.5 left-1/2 z-30 -translate-x-1/2 cursor-pointer focus-visible:outline-none"
+                >
+                  <span className="pointer-events-none absolute left-1/2 top-5 h-4 w-7 -translate-x-1/2 rounded-full bg-black/60 blur-[3px]" />
+                  <span className="relative flex h-7 w-7 items-center justify-center rounded-full border border-white/35 bg-[radial-gradient(circle_at_34%_28%,#f1f5f9_0%,#94a3b8_36%,#334155_78%,#0f172a_100%)] shadow-[0_5px_12px_rgba(0,0,0,0.7)] transition-shadow hover:shadow-[0_0_16px_rgba(139,92,246,0.8)]">
+                    <span className="h-2.5 w-2.5 rounded-full bg-white/60 blur-[0.6px]" />
+                  </span>
+                </motion.button>
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15" />
+                {/* Subtle top pinhole indent shadow */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 top-2.5 z-20 h-2 w-2 -translate-x-1/2 rounded-full bg-black/45 blur-[1px]"
+                />
 
-            {/* HUD Corner Reticles */}
-            <div className="pointer-events-none absolute inset-4 rounded-[1.4rem] border border-white/10" />
-            <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/85 backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              SYS.ONLINE
-            </div>
+                {/* Photo frame with feathered blend gradients on all 4 sides */}
+                <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#05060b]">
+                  <Image
+                    src="/images/profile.jpg"
+                    alt="Helmy Akrim"
+                    fill
+                    priority
+                    sizes="405px"
+                    className="object-cover object-[50%_35%] transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
 
-            <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-2xl border border-white/15 bg-black/50 px-4 py-3 text-white backdrop-blur-md">
-              <div>
-                <p className="font-mono text-xs font-semibold tracking-wider">
-                  HELMY AKRIM, S.Kom
-                </p>
-                <p className="mt-0.5 font-mono text-[10px] text-white/65">
-                  BA · SA · DEV · DATA
-                </p>
-              </div>
-              <span className="rounded-lg border border-[#8B5CF6]/45 bg-[#4C1D95]/55 px-2.5 py-1 font-mono text-[10px] font-bold text-[#E2E8F0]">
-                01 {"//"} ID
-              </span>
-            </div>
-          </motion.div>
-        </motion.div>
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07080e]/92 via-transparent to-[#07080e]/48" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07080e]/58 via-transparent to-[#07080e]/58" />
+                  <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_58px_18px_rgba(7,8,14,0.68)]" />
+
+                  <div className="absolute left-3.5 top-3.5 flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/85 backdrop-blur-md">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    SYS.ONLINE
+                  </div>
+                </div>
+
+                {/* Photocard bottom caption strip */}
+                <div className="mt-4 flex items-center justify-between px-1.5 text-white">
+                  <div>
+                    <p className="font-mono text-xs font-semibold tracking-wider">
+                      HELMY AKRIM, S.Kom
+                    </p>
+                    <p className="mt-0.5 font-mono text-[10px] text-white/60">
+                      BA · SA · DEV · DATA
+                    </p>
+                  </div>
+                  <span className="rounded-lg border border-[#8B5CF6]/45 bg-[#4C1D95]/50 px-2.5 py-1 font-mono text-[10px] font-bold text-[#E2E8F0]">
+                    01 {"//"} ID
+                  </span>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </motion.div>
+
+      {/* Kinetic Role Marquee (inspired by Bedimcode Bianca portfolio) */}
+      <div
+        aria-hidden="true"
+        className="marquee-wrapper pointer-events-auto absolute inset-x-0 bottom-0 overflow-hidden border-y border-[var(--border)] bg-[var(--surface)]/80 py-3 backdrop-blur-md"
+      >
+        <div className="animate-marquee items-center gap-10 pr-10 font-mono text-[11px] uppercase tracking-[0.26em] text-[var(--text-muted)]">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex shrink-0 items-center gap-10">
+              {roles.map((role) => (
+                <span key={`${dup}-${role}`} className="flex shrink-0 items-center gap-10">
+                  <span className="transition-colors hover:text-[var(--text)]">
+                    {role}
+                  </span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-light)]" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* Scroll Indicator */}
       <motion.a
@@ -392,7 +548,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.7, delay: 1 }}
-        className="absolute bottom-8 right-8 hidden items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-dim)] transition-colors hover:text-[var(--text)] lg:flex"
+        className="absolute bottom-14 right-8 hidden items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-dim)] transition-colors hover:text-[var(--text)] lg:flex"
       >
         {t("Scroll to explore", "Gulir untuk menjelajah")}
         <motion.span

@@ -34,7 +34,7 @@ export default function Education() {
     >
       <div className="mx-auto max-w-7xl">
         {/* Header */}
-        <BlurReveal className="mb-8 grid gap-5 md:mb-12 lg:grid-cols-[1fr_0.65fr] lg:items-end">
+        <BlurReveal origin="right" className="mb-8 grid gap-5 md:mb-12 lg:grid-cols-[1fr_0.65fr] lg:items-end">
           <div>
             <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-10 bg-[var(--accent)]" />
@@ -69,7 +69,7 @@ export default function Education() {
                 : { opacity: 0, y: 24, filter: "blur(8px)" }
             }
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.65, ease }}
           >
             <SpotlightCard className="p-6 sm:p-10">
@@ -118,7 +118,7 @@ export default function Education() {
                               : circumference,
                           }}
                           whileInView={{ strokeDashoffset: dashOffset }}
-                          viewport={{ once: true, amount: 0.4 }}
+                          viewport={{ once: false, amount: 0.35 }}
                           transition={{ duration: 1.25, ease }}
                         />
                       </svg>
@@ -184,7 +184,7 @@ export default function Education() {
                   <motion.div
                     initial="hidden"
                     whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
+                    viewport={{ once: false, amount: 0.2 }}
                     variants={{
                       hidden: {},
                       visible: {

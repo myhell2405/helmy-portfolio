@@ -25,13 +25,9 @@ export const metadata: Metadata = {
     "Personal portfolio of Helmy Akrim, S.Kom — Business Analyst, System Analyst, Software Developer, and Data Analyst.",
 };
 
-const themeInitScript = `
+const preferencesInitScript = `
 (function() {
   try {
-    var t = localStorage.getItem('portfolio-theme');
-    if (t === 'light' || t === 'dark') {
-      document.documentElement.dataset.theme = t;
-    }
     var l = localStorage.getItem('portfolio-language');
     if (l === 'id' || l === 'en') {
       document.documentElement.lang = l;
@@ -46,9 +42,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: preferencesInitScript }} />
       </head>
       <body
         className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}

@@ -115,7 +115,7 @@ export default function Contact() {
 
       <div className="relative mx-auto max-w-7xl">
         {/* Header */}
-        <BlurReveal className="max-w-5xl">
+        <BlurReveal origin="bottom" distance={30} className="max-w-5xl">
           <div className="mb-4 flex items-center gap-3">
             <span className="h-px w-10 bg-[var(--accent)]" />
             <p className="font-mono text-xs font-medium uppercase tracking-[0.25em] text-[var(--accent-light)]">
@@ -150,7 +150,7 @@ export default function Contact() {
                   : { opacity: 0, y: 22, filter: "blur(8px)" }
               }
               whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              viewport={{ once: true, amount: 0.15 }}
+              viewport={{ once: false, amount: 0.15 }}
               whileHover={shouldReduceMotion ? undefined : { y: -4 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="h-full"
@@ -190,14 +190,24 @@ export default function Contact() {
                 </button>
               </div>
 
-              <div className="mt-12">
-                <a
-                  href={`mailto:${EMAIL}`}
-                  onClick={() => unlockAchievement("connector")}
-                  className="break-all font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold tracking-[-0.03em] text-[var(--text)] transition-colors hover:text-[var(--accent-light)] md:text-4xl"
-                >
-                  {EMAIL}
-                </a>
+              <div className="mt-10">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    onClick={() => unlockAchievement("connector")}
+                    className="break-all font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold tracking-[-0.03em] text-[var(--text)] transition-colors hover:text-[var(--accent-light)] md:text-4xl"
+                  >
+                    {EMAIL}
+                  </a>
+
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    onClick={() => unlockAchievement("connector")}
+                    className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold text-white transition-transform hover:scale-[1.03]"
+                  >
+                    {t("Send a message", "Kirim pesan")} ↗
+                  </a>
+                </div>
 
                 <p className="mt-4 max-w-md text-sm leading-6 text-[var(--text-muted)]">
                   {t(
@@ -205,23 +215,47 @@ export default function Contact() {
                     "Kolaborasi, peluang, proyek, atau percakapan profesional.",
                   )}
                 </p>
+
+                {/* WhatsApp quick contact inside the Email card */}
+                <a
+                  href="https://wa.me/6285263679022?s=t"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => unlockAchievement("connector")}
+                  className="group/wa mt-6 flex items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]/80 px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#25D366]/55 hover:bg-[#25D366]/10"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#25D366]/35 bg-[#25D366]/15 text-[#25D366] transition-transform duration-300 group-hover/wa:scale-110">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className="h-5 w-5"
+                        aria-hidden="true"
+                      >
+                        <path d="M12.04 2C6.54 2 2.08 6.46 2.08 11.96c0 1.75.46 3.46 1.33 4.97L2 22l5.2-1.36a9.93 9.93 0 0 0 4.84 1.24h.01c5.5 0 9.96-4.46 9.96-9.96C22.01 6.46 17.54 2 12.04 2Zm5.83 14.08c-.25.7-1.45 1.33-2 1.41-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.17-.32.39-.45.52-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.75.83 2.05.98.3.15.5.22.57.35.08.13.08.73-.17 1.43Z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#25D366]">
+                        WhatsApp
+                      </p>
+                      <p className="mt-0.5 text-sm font-semibold text-[var(--text)]">
+                        +62 852-6367-9022
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-base text-[var(--text-dim)] transition-transform duration-200 group-hover/wa:translate-x-1 group-hover/wa:text-[#25D366]">
+                    ↗
+                  </span>
+                </a>
               </div>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-6">
-              <div className="flex items-center gap-3">
-                <span className="h-px w-10 bg-[var(--accent)]" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-dim)]">
-                  {t("Direct response within 24h", "Respon dalam 24 jam")}
-                </span>
-              </div>
-              <a
-                href={`mailto:${EMAIL}`}
-                onClick={() => unlockAchievement("connector")}
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold text-white transition-transform hover:scale-[1.03]"
-              >
-                {t("Send a message", "Kirim pesan")} ↗
-              </a>
+            <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-6">
+              <span className="h-px w-10 bg-[var(--accent)]" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-dim)]">
+                {t("Direct response within 24h", "Respon dalam 24 jam")}
+              </span>
             </div>
           </SpotlightCard>
             </motion.div>
@@ -241,7 +275,7 @@ export default function Contact() {
                     : { opacity: 0, x: 20, filter: "blur(6px)" }
                 }
                 whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: false, amount: 0.18 }}
                 whileHover={shouldReduceMotion ? undefined : { x: 6, scale: 1.01 }}
                 transition={{
                   duration: shouldReduceMotion ? 0 : 0.45,

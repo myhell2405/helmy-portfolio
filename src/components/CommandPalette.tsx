@@ -18,8 +18,6 @@ export default function CommandPalette() {
     setIsCommandOpen,
     t,
     toggleLanguage,
-    toggleTheme,
-    theme,
     language,
     setIsCvOpen,
     setActiveProjectFilter,
@@ -155,18 +153,6 @@ export default function CommandPalette() {
         },
       },
       {
-        id: "act-theme",
-        label:
-          theme === "dark"
-            ? t("Switch to Light Theme", "Ganti ke Tema Terang")
-            : t("Switch to Dark Theme", "Ganti ke Tema Gelap"),
-        group: systemGroup,
-        run: () => {
-          toggleTheme();
-          setIsCommandOpen(false);
-        },
-      },
-      {
         id: "act-lang",
         label:
           language === "en"
@@ -186,9 +172,7 @@ export default function CommandPalette() {
     setIsCommandOpen,
     setIsCvOpen,
     t,
-    theme,
     toggleLanguage,
-    toggleTheme,
     unlockAchievement,
   ]);
 

@@ -11,7 +11,6 @@ import {
 } from "react";
 
 export type Language = "en" | "id";
-export type Theme = "dark" | "light";
 export type ProjectFilter =
   | "all"
   | "business-analyst"
@@ -93,9 +92,6 @@ interface PortfolioContextValue {
   language: Language;
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-  toggleTheme: () => void;
   t: (en: string, id: string) => string;
   isCommandOpen: boolean;
   setIsCommandOpen: (open: boolean) => void;
@@ -120,7 +116,6 @@ const TOTAL_MAX_XP = Object.values(ACHIEVEMENTS).reduce(
 
 export function PortfolioProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>("en");
-  const [theme, setThemeState] = useState<Theme>("dark");
   const [isHydrated, setIsHydrated] = useState(false);
   const [isCommandOpen, setIsCommandOpen] = useState(false);
   const [isCvOpen, setIsCvOpen] = useState(false);
@@ -137,17 +132,9 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
       const savedLang = window.localStorage.getItem("portfolio-language");
-      const savedTheme = window.localStorage.getItem("portfolio-theme");
       const savedBadges = window.localStorage.getItem("portfolio-achievements");
-
       if (savedLang === "en" || savedLang === "id") {
         setLanguageState(savedLang);
-      }
-      if (savedTheme === "dark" || savedTheme === "light") {
-        setThemeState(savedTheme);
-        document.documentElement.dataset.theme = savedTheme;
-      } else {
-        document.documentElement.dataset.theme = "dark";
       }
       if (savedBadges) {
         try {
@@ -172,12 +159,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = language;
     window.localStorage.setItem("portfolio-language", language);
   }, [isHydrated, language]);
-
-  useEffect(() => {
-    if (!isHydrated) return;
-    document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem("portfolio-theme", theme);
-  }, [isHydrated, theme]);
 
   const unlockAchievement = useCallback((id: AchievementId) => {
     setUnlockedAchievements((prev) => {
@@ -247,14 +228,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     setLanguageState((prev) => (prev === "en" ? "id" : "en"));
   }, []);
 
-  const setTheme = useCallback((nextTheme: Theme) => {
-    setThemeState(nextTheme);
-  }, []);
-
-  const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (prev === "dark" ? "light" : "dark"));
-  }, []);
-
   const t = useCallback(
     (en: string, id: string) => (language === "id" ? id : en),
     [language],
@@ -276,9 +249,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       language,
       setLanguage,
       toggleLanguage,
-      theme,
-      setTheme,
-      toggleTheme,
       t,
       isCommandOpen,
       setIsCommandOpen,
@@ -297,9 +267,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       language,
       setLanguage,
       toggleLanguage,
-      theme,
-      setTheme,
-      toggleTheme,
       t,
       isCommandOpen,
       isCvOpen,
