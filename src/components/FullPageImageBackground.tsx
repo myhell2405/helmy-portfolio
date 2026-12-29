@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import {
   motion,
   useMotionValue,
@@ -97,7 +97,6 @@ const SHARD_SHEENS = [
 ];
 
 export default function FullPageImageBackground() {
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const repairProgress = useMotionValue(0);
   const staticProgress = useMotionValue(1);
@@ -129,15 +128,7 @@ export default function FullPageImageBackground() {
   const impactScale = useTransform(fracture, [0, 1], [0.55, 1]);
 
   useEffect(() => {
-    const query = window.matchMedia("(hover: none), (pointer: coarse)");
-    const updateDeviceMode = () => setIsTouchDevice(query.matches);
-    updateDeviceMode();
-    query.addEventListener("change", updateDeviceMode);
-    return () => query.removeEventListener("change", updateDeviceMode);
-  }, []);
-
-  useEffect(() => {
-    if (isTouchDevice || shouldReduceMotion) return;
+    if (shouldReduceMotion) return;
 
     let burstFrame = 0;
     let progressFrame = 0;
@@ -189,7 +180,7 @@ export default function FullPageImageBackground() {
       window.cancelAnimationFrame(burstFrame);
       window.cancelAnimationFrame(progressFrame);
     };
-  }, [burstStart, burstTarget, isTouchDevice, progress, repairProgress, shouldReduceMotion]);
+  }, [burstStart, burstTarget, progress, repairProgress, shouldReduceMotion]);
 
   return (
     <div
@@ -202,7 +193,7 @@ export default function FullPageImageBackground() {
       }}
       aria-hidden="true"
     >
-      {!isTouchDevice && !shouldReduceMotion && (
+      {!shouldReduceMotion && (
         <svg
           viewBox="0 0 1440 900"
           preserveAspectRatio="xMidYMid slice"
