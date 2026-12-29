@@ -66,9 +66,9 @@ export default function Education() {
             initial={
               shouldReduceMotion
                 ? false
-                : { opacity: 0, y: 24, filter: "blur(8px)" }
+                : { opacity: 0, y: 24 }
             }
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.65, ease }}
           >

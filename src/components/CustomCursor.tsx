@@ -43,8 +43,9 @@ export default function CustomCursor() {
     const handleMove = (event: MouseEvent) => {
       mouseX.set(event.clientX);
       mouseY.set(event.clientY);
-      setVisible(true);
-      setIsHovering(isInteractive(event.target));
+      setVisible((prev) => (prev ? prev : true));
+      const hovering = isInteractive(event.target);
+      setIsHovering((prev) => (prev === hovering ? prev : hovering));
     };
 
     const handleDown = () => setIsPressed(true);
@@ -71,10 +72,10 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Trailing outer ring */}
+      {/* Trailing outer ring (removed mix-blend-screen to avoid full-page repaint on mouse move) */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9999] rounded-full border border-[var(--accent-light)]/70 mix-blend-screen"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] rounded-full border border-[var(--accent-light)]/75"
         style={{
           x: ringX,
           y: ringY,

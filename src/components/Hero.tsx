@@ -117,9 +117,9 @@ export default function Hero() {
             initial={
               shouldReduceMotion
                 ? false
-                : { opacity: 0, y: 18, filter: "blur(6px)" }
+                : { opacity: 0, y: 18 }
             }
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.1, ease }}
             className={`mb-7 flex flex-col gap-3 ${isCentered ? "items-center" : "items-start"}`}
           >
@@ -167,12 +167,11 @@ export default function Hero() {
               variants={{
                 hidden: shouldReduceMotion
                   ? { opacity: 1, y: 0 }
-                  : { opacity: 0, y: 36, filter: "blur(10px)" },
+                  : { opacity: 0, y: 36 },
                 visible: {
                   opacity: 1,
                   y: 0,
-                  filter: "blur(0px)",
-                  transition: { duration: 0.75, ease },
+                  transition: { duration: 0.65, ease },
                 },
               }}
               className="inline-block"
@@ -183,12 +182,11 @@ export default function Hero() {
               variants={{
                 hidden: shouldReduceMotion
                   ? { opacity: 1, y: 0 }
-                  : { opacity: 0, y: 36, filter: "blur(10px)" },
+                  : { opacity: 0, y: 36 },
                 visible: {
                   opacity: 1,
                   y: 0,
-                  filter: "blur(0px)",
-                  transition: { duration: 0.75, ease },
+                  transition: { duration: 0.65, ease },
                 },
               }}
               className="inline-block"
@@ -207,7 +205,7 @@ export default function Hero() {
                 initial={
                   shouldReduceMotion
                     ? false
-                    : { opacity: 0, y: 28, scale: 0.96, filter: "blur(8px)" }
+                    : { opacity: 0, y: 28, scale: 0.96 }
                 }
                 animate={
                   photoState === "falling"
@@ -218,7 +216,7 @@ export default function Hero() {
                         opacity: 0,
                         scale: 0.88,
                       }
-                    : { opacity: 1, y: 0, x: 0, rotate: 0, scale: 1, filter: "blur(0px)" }
+                    : { opacity: 1, y: 0, x: 0, rotate: 0, scale: 1 }
                 }
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={
@@ -283,9 +281,9 @@ export default function Hero() {
             initial={
               shouldReduceMotion
                 ? false
-                : { opacity: 0, y: 20, filter: "blur(6px)" }
+                : { opacity: 0, y: 20 }
             }
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.45, ease }}
             className="mt-9 max-w-3xl md:mt-11"
           >
@@ -422,7 +420,7 @@ export default function Hero() {
               initial={
                 shouldReduceMotion
                   ? false
-                  : { opacity: 0, x: 36, y: -40, scale: 0.92, filter: "blur(8px)" }
+                  : { opacity: 0, x: 36, y: -40, scale: 0.92 }
               }
               animate={
                 photoState === "falling"
@@ -433,7 +431,7 @@ export default function Hero() {
                       opacity: 0,
                       scale: 0.86,
                     }
-                  : { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1, filter: "blur(0px)" }
+                  : { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 }
               }
               exit={{ opacity: 0, scale: 0.9 }}
               transition={

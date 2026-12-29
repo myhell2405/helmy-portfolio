@@ -147,9 +147,9 @@ export default function Contact() {
               initial={
                 shouldReduceMotion
                   ? false
-                  : { opacity: 0, y: 22, filter: "blur(8px)" }
+                  : { opacity: 0, y: 22 }
               }
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.15 }}
               whileHover={shouldReduceMotion ? undefined : { y: -4 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
@@ -272,9 +272,9 @@ export default function Contact() {
                 initial={
                   shouldReduceMotion
                     ? false
-                    : { opacity: 0, x: 20, filter: "blur(6px)" }
+                    : { opacity: 0, x: 20 }
                 }
-                whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: false, amount: 0.18 }}
                 whileHover={shouldReduceMotion ? undefined : { x: 6, scale: 1.01 }}
                 transition={{

@@ -511,18 +511,17 @@ export default function Projects() {
                   initial={
                     shouldReduceMotion
                       ? false
-                      : { opacity: 0, x: 30, scale: 0.94, filter: "blur(6px)" }
+                      : { opacity: 0, x: 30, scale: 0.94 }
                   }
                   whileInView={{
                     opacity: 1,
                     x: 0,
                     scale: 1,
-                    filter: "blur(0px)",
                   }}
                   exit={
                     shouldReduceMotion
                       ? { opacity: 0 }
-                      : { opacity: 0, scale: 0.9, filter: "blur(4px)" }
+                      : { opacity: 0, scale: 0.9 }
                   }
                   viewport={{ once: false, amount: 0.1 }}
                   transition={{

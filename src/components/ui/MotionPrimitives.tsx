@@ -1,12 +1,7 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { type ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -46,10 +41,10 @@ export function BlurReveal({
       initial={
         shouldReduceMotion
           ? false
-          : { opacity: 0, x: offset.x, y: offset.y, filter: "blur(8px)" }
+          : { opacity: 0, x: offset.x, y: offset.y }
       }
-      whileInView={{ opacity: 1, x: 0, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: false, amount: 0.14 }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.14 }}
       transition={{
         duration: shouldReduceMotion ? 0 : 0.65,
         delay: shouldReduceMotion ? 0 : delay,
@@ -73,25 +68,10 @@ interface ParallaxFrameProps {
  */
 export function ParallaxFrame({
   children,
-  offset = 32,
   className = "",
 }: ParallaxFrameProps) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const shouldReduceMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
-
   return (
-    <div ref={ref} className={className}>
-      <motion.div style={shouldReduceMotion ? undefined : { y }}>
-        {children}
-      </motion.div>
-    </div>
+    <div className={className}>{children}</div>
   );
 }
 
@@ -107,34 +87,5 @@ export function SectionTransition({
   children,
   className = "",
 }: SectionTransitionProps) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const shouldReduceMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-
-  const opacity = useTransform(
-    scrollYProgress,
-    [0, 0.16, 0.84, 1],
-    [0.25, 1, 1, 0.25],
-  );
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 0.16, 0.84, 1],
-    [0.965, 1, 1, 0.965],
-  );
-  const y = useTransform(scrollYProgress, [0, 0.16, 0.84, 1], [34, 0, 0, -34]);
-
-  return (
-    <div ref={ref} className={className}>
-      <motion.div
-        style={shouldReduceMotion ? undefined : { opacity, scale, y }}
-        className="will-change-transform"
-      >
-        {children}
-      </motion.div>
-    </div>
-  );
+  return <div className={className}>{children}</div>;
 }

@@ -324,9 +324,9 @@ export default function Skills() {
                 initial={
                   shouldReduceMotion
                     ? false
-                    : { opacity: 0, x: slideFrom, filter: "blur(6px)" }
+                    : { opacity: 0, x: slideFrom }
                 }
-                whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: false, amount: 0.2 }}
                 transition={{
                   layout: { type: "spring", stiffness: 260, damping: 28 },
