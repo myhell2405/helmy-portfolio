@@ -184,20 +184,24 @@ export default function FullPageImageBackground() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 -z-10 h-full w-full overflow-hidden bg-[#05060b]"
-      style={{
-        backgroundImage: "linear-gradient(rgba(5, 6, 11, 0.56), rgba(5, 6, 11, 0.56)), url('/bg.webp')",
-        backgroundPosition: "center",
-        backgroundSize: "cover",
-        transform: "translateZ(0)",
-      }}
+      className="pointer-events-none fixed left-0 top-0 -z-10 h-lvh w-full overflow-hidden bg-[#05060b]"
       aria-hidden="true"
     >
+      {/* Completely stationary background image (locked with h-lvh so mobile URL bar never zooms/jumps it) */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/bg.webp"
+        alt=""
+        className="pointer-events-none fixed left-0 top-0 h-lvh w-full object-cover object-center select-none"
+        draggable={false}
+      />
+      <div className="pointer-events-none fixed left-0 top-0 h-lvh w-full bg-[#05060b]/56" />
+
       {!shouldReduceMotion && (
         <svg
           viewBox="0 0 1440 900"
           preserveAspectRatio="xMidYMid slice"
-          className="absolute inset-0 h-full w-full will-change-transform"
+          className="absolute left-0 top-0 h-lvh w-full will-change-transform"
         >
           <defs>
             <radialGradient id="mirror-frost" cx="48%" cy="54%" r="75%">

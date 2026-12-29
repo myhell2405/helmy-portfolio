@@ -7,13 +7,11 @@ import ModalShell from "@/components/ui/ModalShell";
 
 type IconName =
   | "home"
-  | "chart"
   | "sparkles"
   | "graduation"
   | "badge"
   | "folder"
-  | "mail"
-  | "file";
+  | "mail";
 
 const cvHref = "/CV%20Helmy%20Akrim%20S.Kom.pdf";
 
@@ -21,12 +19,6 @@ function DockIcon({ name }: { name: IconName }) {
   const paths: Record<IconName, React.ReactNode> = {
     home: (
       <path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 21v-6h6v6" />
-    ),
-    chart: (
-      <>
-        <path d="M3 3v18h18" />
-        <path d="m7 14 4-4 4 3 5-6" />
-      </>
     ),
     sparkles: (
       <>
@@ -53,12 +45,6 @@ function DockIcon({ name }: { name: IconName }) {
       <>
         <rect x="3" y="5" width="18" height="14" rx="2" />
         <path d="m3 7 9 6 9-6" />
-      </>
-    ),
-    file: (
-      <>
-        <path d="M6 3h8l4 4v14H6z" />
-        <path d="M14 3v5h5M9 13h6M9 17h4" />
       </>
     ),
   };

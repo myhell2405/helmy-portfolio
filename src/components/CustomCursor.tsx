@@ -29,7 +29,7 @@ export default function CustomCursor() {
     const pointerQuery = window.matchMedia("(pointer: fine)");
     if (!pointerQuery.matches) return;
 
-    setEnabled(true);
+    const enableFrame = window.requestAnimationFrame(() => setEnabled(true));
 
     const isInteractive = (target: EventTarget | null) => {
       if (!(target instanceof Element)) return false;
@@ -60,6 +60,7 @@ export default function CustomCursor() {
     document.addEventListener("mouseenter", handleEnter);
 
     return () => {
+      window.cancelAnimationFrame(enableFrame);
       window.removeEventListener("mousemove", handleMove);
       window.removeEventListener("mousedown", handleDown);
       window.removeEventListener("mouseup", handleUp);
